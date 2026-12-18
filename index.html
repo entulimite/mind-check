@@ -1,1415 +1,719 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@EnTuLímite Mind-Check | Radiografía Mental Oficial</title>
-    <!-- Librería Chart.js para las gráficas -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <style>
-        :root {
-            --primary: #244777;
-            --secondary: #3E5F90;
-            --accent: #D9E3F8;
-            --bg: #F4F5F9;
-            --text: #1A1C1E;
-        }
-        body {
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg);
-            color: var(--text);
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            justify-content: center;
-        }
-        .container {
-            width: 100%;
-            max-width: 800px;
-            background: #ffffff;
-            padding: 40px;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-            box-sizing: border-box;
-        }
-        h2, h3 {
-            color: var(--primary);
-            margin-top: 0;
-        }
-        .form-group {
-            margin-bottom: 15px;
-        }
-        label {
-            display: block;
-            font-weight: 600;
-            margin-bottom: 5px;
-            font-size: 0.9rem;
-        }
-        input[type="text"], select, textarea {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            box-sizing: border-box;
-            font-family: inherit;
-            font-size: 0.92rem;
-            background: #fff;
-        }
-        .nota-persistencia {
-            background: #eef4fc;
-            border-left: 4px solid var(--primary);
-            padding: 10px 14px;
-            border-radius: 5px;
-            font-size: 0.84rem;
-            color: #1f3a5f;
-            margin-bottom: 12px;
-        }
-        .pilar-card {
-            background: #fff;
-            padding: 12px 15px;
-            border-radius: 6px;
-            margin-bottom: 12px;
-            border: 1px solid #e0e0e0;
-        }
-        .pilar-titulo {
-            font-weight: 600;
-            font-size: 0.9rem;
-            color: var(--primary);
-            margin-bottom: 8px;
-        }
-        .pilar-subgrid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
-        @media (max-width: 600px) {
-            .pilar-subgrid { grid-template-columns: 1fr; }
-        }
-        .slider-box {
-            background: #f8f9fa;
-            padding: 8px 10px;
-            border-radius: 5px;
-            border: 1px solid #e6e9ef;
-        }
-        .slider-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: #444;
-            margin-bottom: 4px;
-        }
-        .slider-row {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .slider-row input {
-            flex: 1;
-            margin: 0;
-        }
-        .slider-val {
-            font-weight: bold;
-            color: var(--primary);
-            min-width: 24px;
-            text-align: center;
-            font-size: 0.9rem;
-        }
-        .pilar-resumen {
-            margin-top: 6px;
-            font-size: 0.78rem;
-            color: #555;
-            text-align: right;
-        }
-        .slider-container {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: #fff;
-            padding: 10px 15px;
-            border-radius: 6px;
-            margin-bottom: 10px;
-            border: 1px solid #e0e0e0;
-        }
-        .slider-container label {
-            flex: 2;
-            margin-bottom: 0;
-            font-weight: normal;
-            font-size: 0.88rem;
-        }
-        .slider-container input {
-            flex: 1;
-            margin: 0 10px;
-        }
-        .btn {
-            background-color: var(--primary);
-            color: white;
-            border: none;
-            padding: 12px 20px;
-            width: 100%;
-            font-size: 1rem;
-            font-weight: bold;
-            border-radius: 6px;
-            cursor: pointer;
-            margin-top: 15px;
-            transition: background 0.2s;
-        }
-        .btn:hover { background-color: var(--secondary); }
-        .btn-print { background-color: #2e7d32; }
-        .btn-print:hover { background-color: #1b5e20; }
-        
-        .hidden { display: none !important; }
-        .alert {
-            padding: 12px;
-            border-radius: 5px;
-            margin-bottom: 15px;
-            font-size: 0.9rem;
-            text-align: center;
-        }
-        .alert-error { background: #ffebee; color: #c62828; }
-        .alert-success { background: #e8f5e9; color: #2e7d32; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>@EnTuLímite Mind-Check | Radiografía Mental Oficial</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --primary: #244777;
+      --secondary: #3E5F90;
+      --accent: #D9E3F8;
+      --bg: #F4F5F9;
+      --surface: #ffffff;
+      --text: #1A1C1E;
+      --muted: #5f6b7a;
+      --border: #dce3ec;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      width: 100%;
+      max-width: 800px;
+      background: var(--surface);
+      padding: 32px;
+      border-radius: 14px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+    h2, h3 { color: var(--primary); margin-top: 0; }
+    .form-group { margin-bottom: 15px; }
+    label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 0.9rem; }
+    input[type="text"], textarea {
+      width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-family: inherit;
+    }
+    .btn {
+      background-color: var(--primary); color: white; border: none; padding: 12px 20px;
+      width: 100%; font-size: 1rem; font-weight: bold; border-radius: 8px; cursor: pointer;
+      margin-top: 12px; transition: background 0.2s;
+    }
+    .btn:hover { background-color: var(--secondary); }
+    .btn-ghost {
+      background: #eef3fa; color: var(--primary); border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { background: #e1ebf7; }
+    .btn-print { background-color: #2e7d32; }
+    .btn-print:hover { background-color: #1b5e20; }
+    .hidden { display: none !important; }
+    .alert { padding: 12px; border-radius: 6px; margin-bottom: 15px; font-size: 0.9rem; text-align: center; }
+    .alert-error { background: #ffebee; color: #c62828; }
+    .alert-success { background: #e8f5e9; color: #2e7d32; }
 
-        /* Tonos Semáforo Sutiles para las Celdas */
-        .semaforo-verde { background-color: #f1f8f2 !important; color: #2e7d32; }
-        .semaforo-amarillo { background-color: #fffde7 !important; color: #f57f17; }
-        .semaforo-rojo { background-color: #ffebee !important; color: #c62828; }
+    /* Flujo en Tarjetas (Punto 2) */
+    .card-progress-wrap { margin-bottom: 16px; }
+    .card-progress-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.82rem; font-weight: 700; color: var(--primary); margin-bottom: 6px;
+    }
+    .card-progress-track {
+      height: 8px; background: #e4eaf3; border-radius: 999px; overflow: hidden;
+    }
+    .card-progress-fill {
+      height: 100%; width: 0%; background: var(--primary); transition: width 0.25s ease;
+    }
+    .eval-card {
+      background: #f8fafe; border: 1px solid var(--border); border-top: 4px solid var(--primary);
+      border-radius: 12px; padding: 24px 20px; margin-bottom: 14px;
+    }
+    .eval-kicker {
+      font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.04em; color: var(--secondary); margin: 0 0 8px;
+    }
+    .eval-question {
+      font-size: 1.15rem; font-weight: 700; color: var(--text);
+      margin: 0 0 18px; line-height: 1.4;
+    }
+    .freq-grid {
+      display: grid; grid-template-columns: 1fr; gap: 10px;
+    }
+    .opt-btn {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 13px 16px; border-radius: 10px; border: 1px solid var(--border);
+      background: #fff; color: var(--text); font-size: 0.95rem; font-weight: 600;
+      cursor: pointer; transition: all 0.15s ease; text-align: left;
+    }
+    .opt-btn:hover { border-color: var(--primary); background: #eef4fc; }
+    .opt-btn.selected { border-color: var(--primary); background: var(--primary); color: #fff; }
+    .opt-num {
+      font-size: 0.8rem; font-weight: 700; opacity: 0.75;
+    }
+    .num-grid {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px;
+    }
+    .num-btn {
+      padding: 14px 6px; border-radius: 10px; border: 1px solid var(--border);
+      background: #fff; color: var(--primary); font-size: 1rem; font-weight: 700;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .num-btn:hover { border-color: var(--primary); background: #eef4fc; }
+    .num-btn.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .card-nav {
+      display: flex; gap: 10px; margin-top: 16px;
+    }
+    .card-nav .btn { margin-top: 0; }
 
-        /* Contraste Cercanía a Mejor Versión */
-        .mv-sostenido {
-            background-color: #e6f4ea !important;
-            color: #137333 !important;
-            border-color: #81c995 !important;
-            font-weight: 700;
-        }
-        .mv-leve {
-            background-color: #fef7e0 !important;
-            color: #b06000 !important;
-            border-color: #fdd663 !important;
-            font-weight: 700;
-        }
-        .mv-caida {
-            background-color: #fce8e6 !important;
-            color: #c5221f !important;
-            border-color: #f6aea9 !important;
-            font-weight: 700;
-        }
+    /* Semáforo */
+    .semaforo-verde { background-color: #f1f8f2 !important; color: #2e7d32; }
+    .semaforo-amarillo { background-color: #fffde7 !important; color: #f57f17; }
+    .semaforo-rojo { background-color: #ffebee !important; color: #c62828; }
 
-        /* Estilos Oficiales Formato @EnTuLímite */
-        .ficha-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            border-bottom: 3px solid var(--primary);
-            padding-bottom: 15px;
-            margin-bottom: 20px;
-        }
-        .ficha-logo h1 {
-            color: var(--primary);
-            margin: 0;
-            font-size: 1.5rem;
-            letter-spacing: -0.5px;
-        }
-        .ficha-logo span {
-            font-size: 0.8rem;
-            color: #555;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        .ficha-meta {
-            text-align: right;
-            font-size: 0.82rem;
-            color: #555;
-            line-height: 1.4;
-        }
-        .ficha-section-title {
-            background: var(--primary);
-            color: white;
-            padding: 8px 12px;
-            font-size: 0.9rem;
-            font-weight: bold;
-            border-radius: 4px;
-            margin-top: 20px;
-            margin-bottom: 10px;
-            text-transform: uppercase;
-        }
-        .ficha-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.85rem;
-            margin-bottom: 15px;
-        }
-        .ficha-table th, .ficha-table td {
-            border: 1px solid #d0d7de;
-            padding: 7px 10px;
-            text-align: left;
-        }
-        .ficha-table th {
-            background-color: #f0f4f8;
-            color: var(--primary);
-        }
-        .ficha-grid-2 {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-            margin-bottom: 15px;
-        }
-        @media (max-width: 600px) {
-            .ficha-grid-2 { grid-template-columns: 1fr; }
-        }
-        .ficha-card {
-            background: #FAFAFC;
-            border: 1px solid #d0d7de;
-            padding: 12px;
-            border-radius: 6px;
-            text-align: center;
-        }
-        .ficha-card-label {
-            font-size: 0.75rem;
-            color: #555;
-            font-weight: bold;
-            text-transform: uppercase;
-            margin-bottom: 4px;
-        }
-        .ficha-card-val {
-            font-size: 1.35rem;
-            font-weight: bold;
-            color: var(--primary);
-        }
-        .ficha-card-sub {
-            font-size: 0.8rem;
-            color: #444;
-            margin-top: 4px;
-        }
-        .progreso-box {
-            background: #f0f4f8;
-            border: 1px solid #c5d1e0;
-            border-left: 5px solid var(--primary);
-            padding: 12px 15px;
-            border-radius: 6px;
-            margin-bottom: 15px;
-            font-size: 0.86rem;
-        }
-        .radar-wrapper {
-            background: #FAFAFC;
-            border: 1px solid #d0d7de;
-            border-radius: 8px;
-            padding: 15px;
-            margin-bottom: 15px;
-        }
-        .radar-canvas-box {
-            position: relative;
-            height: 320px;
-            width: 100%;
-            max-width: 520px;
-            margin: 0 auto;
-        }
-
-        /* Matriz de Todas las Zonas */
-        .zonas-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin-bottom: 15px;
-        }
-        .zona-card {
-            background: #f8f9fa;
-            border: 1px solid #d0d7de;
-            border-left: 4px solid #adb5bd;
-            padding: 10px 14px;
-            border-radius: 5px;
-            opacity: 0.88;
-        }
-        .zona-card.activa {
-            background: #eef2f7;
-            border: 2px solid var(--primary);
-            border-left: 6px solid var(--primary);
-            opacity: 1;
-            box-shadow: 0 2px 8px rgba(36, 71, 119, 0.12);
-        }
-        .zona-card-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 4px;
-        }
-        .zona-card-titulo {
-            font-size: 0.95rem;
-            font-weight: bold;
-            color: var(--primary);
-        }
-        .badge-zona-actual {
-            background: var(--primary);
-            color: #fff;
-            font-size: 0.7rem;
-            font-weight: bold;
-            padding: 2px 8px;
-            border-radius: 12px;
-            text-transform: uppercase;
-        }
-        .zona-card-desc {
-            font-size: 0.84rem;
-            margin: 0 0 4px 0;
-            line-height: 1.35;
-            color: #333;
-        }
-        .zona-card-est {
-            font-size: 0.82rem;
-            margin: 0;
-            color: #444;
-        }
-
-        .signatures-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 15px;
-            margin-top: 25px;
-            margin-bottom: 20px;
-            text-align: center;
-        }
-        .signature-box {
-            border-top: 1px solid #333;
-            padding-top: 5px;
-            font-size: 0.8rem;
-            color: #444;
-            min-height: 55px;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            align-items: center;
-        }
-        .ficha-footer {
-            margin-top: 20px;
-            border-top: 1px solid #ccc;
-            padding-top: 12px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.72rem;
-            color: #666;
-        }
-
-        @media print {
-            body { background: white; padding: 0; }
-            .container { box-shadow: none; padding: 0; max-width: 100%; }
-            .no-print { display: none !important; }
-            .page-break { page-break-before: always; }
-            .zona-card { opacity: 1; }
-        }
-    </style>
+    /* Estilos Oficiales Reporte @EnTuLímite */
+    .ficha-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      border-bottom: 3px solid var(--primary); padding-bottom: 15px; margin-bottom: 20px;
+    }
+    .ficha-logo h1 { color: var(--primary); margin: 0; font-size: 1.5rem; letter-spacing: -0.5px; }
+    .ficha-logo span { font-size: 0.8rem; color: #555; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+    .ficha-meta { text-align: right; font-size: 0.82rem; color: #555; line-height: 1.4; }
+    .ficha-section-title {
+      background: var(--primary); color: white; padding: 8px 12px; font-size: 0.9rem;
+      font-weight: bold; border-radius: 4px; margin-top: 20px; margin-bottom: 10px; text-transform: uppercase;
+    }
+    .ficha-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-bottom: 15px; }
+    .ficha-table th, .ficha-table td { border: 1px solid #d0d7de; padding: 7px 10px; text-align: left; }
+    .ficha-table th { background-color: #f0f4f8; color: var(--primary); }
+    .ficha-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 15px; }
+    .ficha-card { background: #FAFAFC; border: 1px solid #d0d7de; padding: 10px; border-radius: 6px; text-align: center; }
+    .ficha-card-label { font-size: 0.72rem; color: #555; font-weight: bold; text-transform: uppercase; margin-bottom: 4px; }
+    .ficha-card-val { font-size: 1.3rem; font-weight: bold; color: var(--primary); }
+    .zona-box {
+      background: #eef2f7; border-left: 4px solid var(--primary);
+      padding: 12px 15px; border-radius: 4px; margin-bottom: 15px;
+    }
+    .signatures-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px;
+      margin-top: 25px; margin-bottom: 20px; text-align: center;
+    }
+    .signature-box {
+      border-top: 1px solid #333; padding-top: 5px; font-size: 0.8rem; color: #444;
+      min-height: 50px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+    }
+    .ficha-footer {
+      margin-top: 20px; border-top: 1px solid #ccc; padding-top: 12px;
+      display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; color: #666;
+    }
+    @media print {
+      body { background: white; padding: 0; }
+      .container { box-shadow: none; padding: 0; max-width: 100%; }
+      .no-print { display: none !important; }
+      .page-break { page-break-before: always; }
+    }
+    @media (max-width: 520px) {
+      .container { padding: 18px; }
+      .num-grid { grid-template-columns: repeat(4, 1fr); }
+      .ficha-grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
 
 <div class="container">
 
-    <!-- PASO 1: VALIDACIÓN DE ID -->
-    <div id="step-auth" class="no-print">
-        <div class="ficha-header">
-            <div class="ficha-logo">
-                <h1>@EnTuLímite</h1>
-                <span>Mind-check | Radiografía Mental Oficial</span>
-            </div>
+  <!-- PASO 1: VALIDACIÓN DE ID -->
+  <div id="step-auth" class="no-print">
+    <div class="ficha-header">
+      <div class="ficha-logo">
+        <h1>@EnTuLímite</h1>
+        <span>Mind-check | Radiografía Mental Oficial</span>
+      </div>
+    </div>
+    <div style="background: #FAFAFC; border-left: 4px solid var(--secondary); padding: 20px; border-radius: 6px; margin-top: 20px;">
+      <h3>Identificación del Atleta</h3>
+      <div class="form-group">
+        <label for="id_atleta">Ingresa tu Correo Electrónico Registrado:</label>
+        <input type="text" id="id_atleta" placeholder="Ej. correo@dominio.com">
+      </div>
+      <button type="button" class="btn" onclick="validarAtleta()">Validar Acceso</button>
+      <div id="auth-msg" style="margin-top: 10px;"></div>
+    </div>
+  </div>
+
+  <!-- PASO 2: CAPTURA EN TARJETAS (5 + 14) + FIRMA -->
+  <form id="eval-form" class="hidden no-print" onsubmit="enviarEvaluacion(event)">
+    <div class="ficha-header">
+      <div class="ficha-logo">
+        <h1>@EnTuLímite</h1>
+        <span id="form-tipo-eval">Evaluación Activa | Mind-Check</span>
+      </div>
+    </div>
+    <div id="athlete-info" class="alert alert-success" style="font-weight: bold;"></div>
+
+    <!-- Vista Tarjeta Única -->
+    <div id="cards-stage">
+      <div class="card-progress-wrap">
+        <div class="card-progress-meta">
+          <span id="card-phase-label">Protocolo Mental · 1 de 5</span>
+          <span id="card-total-label">1 / 19</span>
         </div>
-        <div style="background: #FAFAFC; border-left: 4px solid var(--secondary); padding: 20px; border-radius: 6px; margin-top: 20px;">
-            <h3>Identificación del Atleta</h3>
-            <div class="form-group">
-                <label for="id_atleta">Ingresa tu Correo Electrónico Registrado:</label>
-                <input type="text" id="id_atleta" placeholder="Ej. correo@dominio.com">
-            </div>
-            <button type="button" class="btn" onclick="validarAtleta()">Validar Acceso</button>
-            <div id="auth-msg" style="margin-top: 10px;"></div>
+        <div class="card-progress-track">
+          <div id="card-progress-fill" class="card-progress-fill"></div>
         </div>
+      </div>
+
+      <div class="eval-card">
+        <p id="card-kicker" class="eval-kicker">Pilar Mental</p>
+        <h3 id="card-question" class="eval-question"></h3>
+        <div id="card-options"></div>
+      </div>
+
+      <div class="card-nav">
+        <button type="button" id="btn-card-prev" class="btn btn-ghost" onclick="retrocederTarjeta()">← Anterior</button>
+      </div>
     </div>
 
-    <!-- PASO 2: FORMULARIO DE EVALUACIÓN / EVOLUCIÓN -->
-    <form id="eval-form" class="hidden no-print" onsubmit="enviarEvaluacion(event)">
-        <div class="ficha-header">
-            <div class="ficha-logo">
-                <h1>@EnTuLímite</h1>
-                <span id="form-tipo-eval">Registro Activo | Mind-Check</span>
-            </div>
+    <!-- Vista Final: Micro-objetivo y Firma -->
+    <div id="final-stage" class="hidden">
+      <div class="ficha-section-title">3. Compromiso y Validación</div>
+      <div class="form-group">
+        <label for="micro_objetivo">Compromiso de acción del atleta: Micro-objetivo prioritario (Próximas 2 semanas):</label>
+        <textarea id="micro_objetivo" rows="2" placeholder="¿Qué acción específica harás para mejorar?"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Firma Digital del Atleta:</label>
+        <div style="display: flex; gap: 10px; margin-bottom: 8px;">
+          <button type="button" id="tab-draw" class="btn" style="padding: 6px 12px; font-size: 0.85rem; background: var(--primary); margin-top:0;" onclick="cambiarModoFirma('draw')">Dibujar Firma</button>
+          <button type="button" id="tab-text" class="btn" style="padding: 6px 12px; font-size: 0.85rem; background: #6c757d; margin-top:0;" onclick="cambiarModoFirma('text')">Escribir Nombre (Tipográfica)</button>
         </div>
-        <div id="athlete-info" class="alert alert-success" style="font-weight: bold;"></div>
-
-        <div class="form-group" style="background: #f0f4f8; padding: 12px 15px; border-radius: 6px; border: 1px solid #d0d7de;">
-            <label for="tipo_registro"> ¿Qué tipo de registro vas a realizar hoy?</label>
-            <select id="tipo_registro" onchange="actualizarTipoRegistro()">
-                <option value="Evaluación">Evaluación</option>
-                <option value="Evolución">Evolución</option>
-            </select>
+        <div id="contenedor-canvas">
+          <canvas id="sig-canvas" style="border: 1px solid #ccc; background: #fff; border-radius: 6px; width: 100%; height: 130px; touch-action: none;"></canvas>
+          <button type="button" style="margin-top: 5px; font-size: 0.8rem; padding: 4px 8px;" onclick="limpiarFirma()">Borrar Trazo</button>
         </div>
-
-        <div class="ficha-section-title">1. Protocolo Mental (5 Pilares Fundamentales)</div>
-
-        <!-- MODO EVALUACIÓN (NO COMPARATIVA) -->
-        <div id="mental-eval-mode">
-            <div style="font-size: 0.82rem; color: #666; margin-bottom: 10px;">Bajo presión, momentos difíciles o tras un error yo califico del 0 al 10:</div>
-            <div class="slider-container"><label>1. Identificación de Emociones (Reconozco con claridad la emoción sin desbordarme)</label><input type="range" min="0" max="10" value="5" id="p1" oninput="updateVal('p1', 'v1')"><span id="v1" class="slider-val">5</span></div>
-            <div class="slider-container"><label>2. Respiro para Conciencia (Utilizo respiración para regresar al presente)</label><input type="range" min="0" max="10" value="5" id="p2" oninput="updateVal('p2', 'v2')"><span id="v2" class="slider-val">5</span></div>
-            <div class="slider-container"><label>3. Auto-diálogo Constructivo (Genero palabras internas de solución e instrucción)</label><input type="range" min="0" max="10" value="5" id="p3" oninput="updateVal('p3', 'v3')"><span id="v3" class="slider-val">5</span></div>
-            <div class="slider-container"><label>4. Visualización de Ejecución (Proyecto mentalmente la ejecución correcta)</label><input type="range" min="0" max="10" value="5" id="p4" oninput="updateVal('p4', 'v4')"><span id="v4" class="slider-val">5</span></div>
-            <div class="slider-container"><label>5. Agradecimiento y Disfrute (Disfruto independientemente del resultado)</label><input type="range" min="0" max="10" value="5" id="p5" oninput="updateVal('p5', 'v5')"><span id="v5" class="slider-val">5</span></div>
+        <div id="contenedor-texto" class="hidden">
+          <input type="text" id="sig-text-input" placeholder="Escribe tu nombre completo como firma" style="font-family: 'Brush Script MT', cursive, sans-serif; font-size: 1.5rem; text-align: center; color: #244777;">
         </div>
+      </div>
 
-        <!-- MODO EVOLUCIÓN (COMPARATIVA VS MEJOR VERSIÓN) -->
-        <div id="mental-evol-mode" class="hidden">
-            <div class="nota-persistencia">
-                <strong>Tu mejor versión</strong> ya viene cargada por defecto con tus calificaciones guardadas: <strong>solo muévela si deseas cambiar algo</strong>. Enfócate en registrar cómo estás hoy en <strong>Peor momento / momento difícil o error</strong>.
-            </div>
-            <div id="mental-sliders"></div>
-        </div>
-
-        <!-- SOPORTE ESTRUCTURAL (SOLO EN EVALUACIÓN) -->
-        <div id="seccion-estructural-form">
-            <div class="ficha-section-title">2. Soporte Estructural Deportivo (14 Factores de Base)</div>
-            <div style="font-size: 0.82rem; color: #666; margin-bottom: 10px;">Valora del 0 al 10 el cumplimiento real de tus bases:</div>
-            <div id="structural-sliders"></div>
-        </div>
-
-        <div class="ficha-section-title">3. Compromiso y Validación</div>
-        <div class="form-group">
-            <label for="micro_objetivo">Antes de gerenarar el reporte, analiza tus respuestas y escibe las diferencias entre tu mejor y peor versión, ¿Que deberías hacer?, Escribelo como compromiso de mejora:</label>
-            <textarea id="micro_objetivo" rows="2" placeholder="¿Qué acción específica harás para mejorar?"></textarea>
-        </div>
-        
-        <div class="form-group">
-            <label>Firma Digital del Atleta:</label>
-            <div style="display: flex; gap: 10px; margin-bottom: 8px;" class="no-print">
-                <button type="button" id="tab-draw" class="btn" style="padding: 6px 12px; font-size: 0.85rem; background: var(--primary); margin-top:0;" onclick="cambiarModoFirma('draw')">Dibujar Firma</button>
-                <button type="button" id="tab-text" class="btn" style="padding: 6px 12px; font-size: 0.85rem; background: #6c757d; margin-top:0;" onclick="cambiarModoFirma('text')">Escribir Nombre (Tipográfica)</button>
-            </div>
-
-            <!-- Opción A: Canvas para dibujar -->
-            <div id="contenedor-canvas">
-                <canvas id="sig-canvas" width="720" height="130" style="border: 1px solid #ccc; background: #fff; border-radius: 6px; width: 100%; height: 130px; touch-action: none;"></canvas>
-                <button type="button" style="margin-top: 5px; font-size: 0.8rem; padding: 4px 8px;" onclick="limpiarFirma()">Borrar Trazo</button>
-            </div>
-
-            <!-- Opción B: Escribir texto -->
-            <div id="contenedor-texto" class="hidden">
-                <input type="text" id="sig-text-input" placeholder="Escribe tu nombre completo como firma" style="font-family: 'Brush Script MT', cursive, sans-serif; font-size: 1.5rem; text-align: center; color: #244777;">
-            </div>
-        </div>
-
-        <button type="submit" id="btn-submit" class="btn">Generar Ficha de Reporte Oficial</button>
-    </form>
-
-    <!-- PASO 3: FICHA DE REPORTE OFICIAL -->
-    <div id="report-view" class="hidden">
-        
-        <!-- PÁGINA 1 -->
-        <div class="ficha-header">
-            <div class="ficha-logo">
-                <h1>@EnTuLímite</h1>
-                <span>Radiografía Mental y Escáner Estructural Integral</span>
-            </div>
-            <div class="ficha-meta">
-                <strong id="rep-fecha">FECHA: --/--/----</strong><br>
-                <span>TIPO: <strong id="rep-tipo-eval" style="color:var(--primary);">--</strong></span>
-            </div>
-        </div>
-
-        <table class="ficha-table">
-            <tr>
-                <th style="width: 20%;">ATLETA:</th>
-                <td id="rep-nombre" style="font-weight: bold; color: var(--primary);">--</td>
-                <th style="width: 20%;">DISCIPLINA:</th>
-                <td id="rep-equipo">--</td>
-            </tr>
-        </table>
-
-        <!-- DESGLOSE DETALLADO 1: PROTOCOLO MENTAL -->
-        <div class="ficha-section-title" id="rep-titulo-mental">1. Protocolo Mental (Detalle de Respuestas)</div>
-        <table class="ficha-table" id="tabla-rep-mental">
-            <tr><th>Pilar / Puntuación</th><th style="width: 15%; text-align:center;">Pts (0-10)</th></tr>
-        </table>
-
-        <!-- DESGLOSE DETALLADO 2: SOPORTE ESTRUCTURAL (SOLO EN EVALUACIÓN) -->
-        <div id="bloque-rep-estructural">
-            <div class="ficha-section-title">2. Soporte Estructural Deportivo (Detalle de Respuestas)</div>
-            <table class="ficha-table" id="tabla-rep-estruc">
-                <tr><th>Factor Estructural / Puntuación</th><th style="width: 15%; text-align:center;">Pts (0-10)</th></tr>
-            </table>
-        </div>
-
-        <!-- SECCIÓN EXCLUSIVA DE EVOLUCIÓN: CERCANÍA A MEJOR VERSIÓN + PROGRESO + RADAR -->
-        <div id="bloque-evolucion-prime" class="hidden">
-            <div class="ficha-section-title">2. Cercanía a tu Mejor Versión & Radar Mental (Ref. Prime: 10)</div>
-            <div class="ficha-grid-2">
-                <div class="ficha-card" id="card-mejor-version">
-                    <div class="ficha-card-label">Tu Mejor Versión (Ref. Prime 50/50 = 100%)</div>
-                    <div class="ficha-card-val" id="rep-val-best">0%</div>
-                    <div class="ficha-card-sub" id="rep-sub-best">--</div>
-                </div>
-                <div class="ficha-card" id="card-vs-mejor">
-                    <div class="ficha-card-label">Peor Momento / Error vs. Tu Mejor Versión</div>
-                    <div class="ficha-card-val" id="rep-val-hard">0%</div>
-                    <div class="ficha-card-sub" id="rep-sub-hard">--</div>
-                </div>
-            </div>
-
-            <div class="progreso-box" id="progreso-evolucion-box">
-                <strong>Seguimiento de Mejora en el Tiempo:</strong> <span id="texto-progreso-evol">Primer registro de evolución capturado.</span>
-            </div>
-
-            <div class="radar-wrapper">
-                <div style="font-size: 0.82rem; font-weight: bold; color: var(--primary); text-align: center; margin-bottom: 8px;">
-                    GRÁFICA RADAR ACTUAL: MEJOR VERSIÓN VS. PEOR MOMENTO / ERROR (REF. PRIME 10)
-                </div>
-                <div class="radar-canvas-box">
-                    <canvas id="chartRadar"></canvas>
-                </div>
-            </div>
-        </div>
-
-        <!-- TODAS LAS ZONAS VISIBLES (SOLO EN EVALUACIÓN) -->
-        <div id="bloque-zonas-rep">
-            <div class="ficha-section-title">3. Matriz Completa de Zonas y Estrategia</div>
-            <div id="zonas-completas" class="zonas-grid"></div>
-        </div>
-
-        <!-- MICRO-OBJETIVO -->
-        <div class="ficha-section-title">Compromiso de Acción: Micro-objetivo (Próximas 2 semanas)</div>
-        <div id="rep-objetivo" style="background: #FAFAFC; padding: 10px; border-radius: 4px; border: 1px solid #d0d7de; margin-bottom: 15px; font-size: 0.9rem;">--</div>
-
-        <!-- FIRMAS -->
-        <div class="signatures-grid">
-            <div class="signature-box" id="sig-box-atleta">Firma Atleta</div>
-            <div class="signature-box">Firma Entrenador</div>
-            <div class="signature-box">Firma Padre / Tutor</div>
-        </div>
-
-        <!-- SALTO DE PÁGINA PARA IMPRESIÓN (PÁGINA 2) -->
-        <div class="page-break"></div>
-
-        <!-- PÁGINA 2: SEGUIMIENTO GRÁFICO CRONOLÓGICO REAL -->
-        <div class="ficha-header" style="margin-top: 20px;">
-            <div class="ficha-logo">
-                <h1>@EnTuLímite</h1>
-                <span>Seguimiento Gráfico Cronológico (Trayectoria Real)</span>
-            </div>
-            <div class="ficha-meta">
-                <span>Historial Longitudinal del Atleta</span>
-            </div>
-        </div>
-
-        <div style="font-size: 0.8rem; font-weight: bold; color: var(--primary); margin-bottom: 5px;" id="titulo-grafica-mental">GRÁFICA 1: EVOLUCIÓN DE PROTOCOLO MENTAL (0 a 100%)</div>
-        <div style="position: relative; height:190px; width:100%; margin-bottom: 18px;">
-            <canvas id="chartMental"></canvas>
-        </div>
-
-        <div id="bloque-grafica-estruc">
-            <div style="font-size: 0.8rem; font-weight: bold; color: var(--primary); margin-bottom: 5px;">GRÁFICA 2: EVOLUCIÓN DE SOPORTE ESTRUCTURAL (0 a 140 pts / % Estructural)</div>
-            <div style="position: relative; height:170px; width:100%; margin-bottom: 18px;">
-                <canvas id="chartEstruc"></canvas>
-            </div>
-        </div>
-
-        <!-- ACCIONES DE IMPRESIÓN -->
-        <div style="display: flex; gap: 10px;" class="no-print">
-            <button type="button" class="btn btn-print" onclick="window.print()">Imprimir / Guardar Ficha Oficial como PDF</button>
-            <button type="button" class="btn" onclick="location.reload()">Nueva Consulta</button>
-        </div>
-
-        <!-- PIE DE PÁGINA INSTITUCIONAL -->
-        <div class="ficha-footer">
-            <div>Desarrollado por Carlos Alberto Vázquez Villegas CEO @entulimite<br>Psicólogo Deportivo y académico de la DGDU-UNAM / Agente Capacitador Externo STPS</div>
-            <div style="text-align: right;">Reserva tu evaluación Contacto / WhatsApp: 5513302271 | entulimite.com<br>Evaluación Diagnóstica @EnTuLimite Mind-Check / Todos los derechos reservados</div>
-        </div>
+      <div style="display: flex; gap: 10px;">
+        <button type="button" class="btn btn-ghost" style="flex: 0 0 130px;" onclick="volverAUltimaTarjeta()">← Revisar</button>
+        <button type="submit" id="btn-submit" class="btn">Generar Ficha Oficial</button>
+      </div>
     </div>
+  </form>
+
+  <!-- PASO 3: FICHA DE REPORTE OFICIAL -->
+  <div id="report-view" class="hidden">
+    <div class="ficha-header">
+      <div class="ficha-logo">
+        <h1>@EnTuLímite</h1>
+        <span>Radiografía Mental y Escáner Estructural Integral</span>
+      </div>
+      <div class="ficha-meta">
+        <strong id="rep-fecha">FECHA: --/--/----</strong><br>
+        <span>TIPO: <strong id="rep-tipo-eval" style="color:var(--primary);">--</strong></span>
+      </div>
+    </div>
+
+    <table class="ficha-table">
+      <tr>
+        <th style="width: 20%;">ATLETA:</th>
+        <td id="rep-nombre" style="font-weight: bold; color: var(--primary);">--</td>
+        <th style="width: 20%;">DISCIPLINA:</th>
+        <td id="rep-equipo">--</td>
+      </tr>
+    </table>
+
+    <div class="ficha-section-title">1. Protocolo Mental (Detalle de Respuestas)</div>
+    <table class="ficha-table" id="tabla-rep-mental">
+      <tr><th>Pilar / Puntuación</th><th style="width: 15%; text-align:center;">Pts (0-10)</th></tr>
+    </table>
+
+    <div class="ficha-section-title">2. Soporte Estructural Deportivo (Detalle de Respuestas)</div>
+    <table class="ficha-table" id="tabla-rep-estruc">
+      <tr><th>Factor Estructural / Puntuación</th><th style="width: 15%; text-align:center;">Pts (0-10)</th></tr>
+    </table>
+
+    <div class="ficha-section-title">3. Índice de Fortaleza Mental Integrado (IFMI) & Matriz de Diagnóstico</div>
+    <div class="ficha-grid-3">
+      <div class="ficha-card">
+        <div class="ficha-card-label">1. Dominio Mental (/50 pts)</div>
+        <div class="ficha-card-val" id="rep-mental-val">0%</div>
+      </div>
+      <div class="ficha-card">
+        <div class="ficha-card-label">2. Soporte Estructural (/140 pts)</div>
+        <div class="ficha-card-val" id="rep-estruc-val">0%</div>
+      </div>
+      <div class="ficha-card" style="background: var(--accent);">
+        <div class="ficha-card-label" style="color: var(--primary);">Promedio IFMI (Global)</div>
+        <div class="ficha-card-val" id="rep-ifmi">0%</div>
+      </div>
+    </div>
+
+    <div class="zona-box">
+      <div style="font-size: 0.78rem; font-weight: bold; color: #555; text-transform: uppercase;">Zona Asignada & Diagnóstico del Atleta:</div>
+      <div id="rep-zona-titulo" style="font-size: 1.1rem; font-weight: bold; color: var(--primary); margin: 4px 0;">--</div>
+      <p id="rep-zona-desc" style="font-size: 0.88rem; margin: 0; line-height: 1.4; color: #333;">--</p>
+    </div>
+
+    <div style="background: #f8f9fa; border: 1px solid #d0d7de; padding: 10px; border-radius: 4px; margin-bottom: 15px;">
+      <strong style="font-size: 0.82rem; color: var(--primary);">Estrategia / Acción Recomendada:</strong>
+      <p id="rep-zona-estrategia" style="font-size: 0.85rem; margin: 4px 0 0 0; color: #444;">--</p>
+    </div>
+
+    <div class="ficha-section-title">Compromiso de Acción: Micro-objetivo (Próximas 2 semanas)</div>
+    <div id="rep-objetivo" style="background: #FAFAFC; padding: 10px; border-radius: 4px; border: 1px solid #d0d7de; margin-bottom: 15px; font-size: 0.9rem;">--</div>
+
+    <div class="signatures-grid">
+      <div class="signature-box" id="sig-box-atleta">Firma Atleta</div>
+      <div class="signature-box">Firma Entrenador</div>
+      <div class="signature-box">Firma Padre / Tutor</div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <div class="ficha-header" style="margin-top: 20px;">
+      <div class="ficha-logo">
+        <h1>@EnTuLímite</h1>
+        <span>Seguimiento Gráfico Cronológico (Mes a Mes Real)</span>
+      </div>
+      <div class="ficha-meta"><span>Historial Longitudinal del Atleta</span></div>
+    </div>
+
+    <div style="font-size: 0.8rem; font-weight: bold; color: var(--primary); margin-bottom: 5px;">GRÁFICA 1: EVOLUCIÓN DE PROTOCOLO MENTAL (0 a 50 pts / % Mental)</div>
+    <div style="position: relative; height:150px; width:100%; margin-bottom: 15px;"><canvas id="chartMental"></canvas></div>
+
+    <div style="font-size: 0.8rem; font-weight: bold; color: var(--primary); margin-bottom: 5px;">GRÁFICA 2: EVOLUCIÓN DE SOPORTE ESTRUCTURAL (0 a 140 pts / % Estructural)</div>
+    <div style="position: relative; height:150px; width:100%; margin-bottom: 15px;"><canvas id="chartEstruc"></canvas></div>
+
+    <div style="font-size: 0.8rem; font-weight: bold; color: var(--primary); margin-bottom: 5px;">GRÁFICA 3: EVOLUCIÓN PROMEDIO INTEGRADO IFMI (0% a 100%)</div>
+    <div style="position: relative; height:150px; width:100%; margin-bottom: 20px;"><canvas id="chartIfmi"></canvas></div>
+
+    <div style="display: flex; gap: 10px;" class="no-print">
+      <button type="button" class="btn btn-print" onclick="window.print()">Imprimir / Guardar Ficha Oficial como PDF</button>
+      <button type="button" class="btn" onclick="location.reload()">Nueva Consulta</button>
+    </div>
+
+    <div class="ficha-footer">
+      <div>Desarrollado por Carlos Alberto Vázquez Villegas CEO @entulimite<br>Psicólogo Deportivo y académico de la DGDU-UNAM / Agente Capacitador Externo STPS</div>
+      <div style="text-align: right;">Reserva tu evaluación Contacto / WhatsApp: 5513302271 | entulimite.com<br>Evaluación Diagnóstica @EnTuLimite Mind-Check / Todos los derechos reservados</div>
+    </div>
+  </div>
 </div>
 
 <script>
-    // URL CORRECTA Y FIJA DE TU GOOGLE APPS SCRIPT
-    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwDBbCX70eZ3Uk2pF_lP-JBeNuhLIn-LPElukI8VXEcuGe2tDS42NlBvc4m5mCzOSB2/exec";
-    
-    let currentAthlete = {};
-    let tipoEvaluacionGlobal = "Evaluación";
-    let modoFirmaActual = "draw";
-    let tieneTrazoFirma = false;
-    let chartRadarInst = null, chartMentalInst = null, chartEstrucInst = null;
+  const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwDBbCX70eZ3Uk2pF_lP-JBeNuhLIn-LPElukI8VXEcuGe2tDS42NlBvc4m5mCzOSB2/exec";
 
-    const catalogoZonas = [
-        {
-            id: "ZONA_1",
-            titulo: "ZONA 1: FORTALEZA INTEGRADA",
-            desc: "Atleta constante en cuerpo y mente. Sus hábitos físicos sostienen sus rituales mentales. Alineación total.",
-            estrategia: "Afinación fina, liderazgo, simulación de escenarios de máxima presión y consolidación de hábitos. (Planificar cargas de trabajo)"
-        },
-        {
-            id: "ZONA_2",
-            titulo: "ZONA 2: FUGA ESTRUCTURAL",
-            desc: "Mente entrenada, pero el rendimiento disminuye por fallas en la estructura deportiva entorno o físico (sueño, nutrición, descanso, salud física, etc.).",
-            estrategia: "Padres/entrenadores: El problema no es la mente, sino la falta de soporte, descanso o recuperación física. Ajustar la micro-rutina diaria."
-        },
-        {
-            id: "ZONA_3",
-            titulo: "ZONA 3: DÉFICIT AUTORREGULACIÓN",
-            desc: "Cumple con la estructura de soporte, pero carece de constancia en sus 5 rituales mentales diarios (Protocolo mental).",
-            estrategia: "Atleta: Ajustar la micro-rutina diaria y establecer anclajes cortos para automatizar confianza sin depender de lo externo ni de resultados."
-        },
-        {
-            id: "ZONA_4",
-            titulo: "ZONA 4: ALERTA RENDIMIENTO",
-            desc: "Vulnerabilidad crítica en hábitos de vida y en control emocional/mental. Opera bajo el mínimo funcional.",
-            estrategia: "Reestructuración: Sesión prioritaria profunda entre atleta, padres y entrenadores para reconstruir toda la base estructural y psicológica."
-        }
-    ];
+  let currentAthlete = {};
+  let tipoEvaluacionGlobal = "Inicial";
+  let modoFirmaActual = "draw";
+  let chartMentalInst = null, chartEstrucInst = null, chartIfmiInst = null;
 
-    const nombresPilaresEval = [
-        "1. Identificación de Emociones",
-        "2. Respiro para Conciencia",
-        "3. Auto-diálogo Constructivo",
-        "4. Visualización de Ejecución",
-        "5. Agradecimiento y Disfrute"
-    ];
+  const ESCALA_FRECUENCIA = [
+    { v: 1, label: "Nunca" },
+    { v: 2, label: "Casi nunca" },
+    { v: 3, label: "A veces" },
+    { v: 4, label: "Casi siempre" },
+    { v: 5, label: "Siempre" }
+  ];
 
-    const pilaresMentalesEvol = [
-        { id: 1, nombre: "1. Identificación de Emociones", corto: "Identificación Emociones", detalle: "Reconozco con claridad la emoción sin desbordarme" },
-        { id: 2, nombre: "2. Respiro para Conciencia", corto: "Respiro Conciencia", detalle: "Utilizo respiración para regresar al presente" },
-        { id: 3, nombre: "3. Auto-diálogo Constructivo", corto: "Auto-diálogo", detalle: "Genero palabras internas de solución e instrucción" },
-        { id: 4, nombre: "4. Visualización de Ejecución", corto: "Visualización", detalle: "Proyecto mentalmente la ejecución correcta" },
-        { id: 5, nombre: "5. Agradecimiento y Disfrute", corto: "Agradecimiento y Disfrute", detalle: "Disfruto independientemente del resultado" }
-    ];
+  const preguntasMentales = [
+    { id: "p1", titulo: "1. Identificación de Emociones", q: "¿Qué tan claro reconoces qué emoción sientes y dónde se manifiesta en tu cuerpo antes de actuar?" },
+    { id: "p2", titulo: "2. Respiro para Conciencia", q: "¿Qué tanto usas la respiración para bajar ruido mental y anclar tu ritmo corporal?" },
+    { id: "p3", titulo: "3. Auto-diálogo Constructivo", q: "¿Qué tan seguido conviertes tu diálogo interno en instrucciones útiles tras un error o presión?" },
+    { id: "p4", titulo: "4. Visualización de Ejecución", q: "¿Qué tan presente está la visualización clara de tu ejecución antes o durante el esfuerzo?" },
+    { id: "p5", titulo: "5. Agradecimiento y Disfrute", q: "¿Qué tan capaz eres de sostener disfrute y bienestar con independencia del marcador?" }
+  ];
 
-    function claveMejorVersionAtleta() {
-        const id = (currentAthlete && currentAthlete.id) ? String(currentAthlete.id).trim().toLowerCase() : "default";
-        return `entulimite_mv_${id}`;
+  const factoresEstructurales = [
+    "1. Cumplo mis horas de sueño acorde a mi edad",
+    "2. Alimentación apropiada",
+    "3. Asistencia y puntualidad",
+    "4. Obediencia entrenamientos",
+    "5. Buena actitud",
+    "6. Dominio del aspecto técnico",
+    "7. Dominio del aspecto táctico",
+    "8. Resistencia física",
+    "9. Flexibilidad requerida",
+    "10. Fuerza / potencia requerida",
+    "11. Agilidad y reacción requerida",
+    "12. Me Esfuerzo al 100%",
+    "13. Disfrute siempre",
+    "14. Salud física al 100% (sin lesión ni dolor residual o crónico)"
+  ];
+
+  const TOTAL_PASOS = preguntasMentales.length + factoresEstructurales.length; // 19
+  let pasoActual = 0;
+  const respuestas = {}; // Guarda valores ya en escala 0-10
+
+  function renderTarjeta() {
+    const enMental = pasoActual < preguntasMentales.length;
+    const fill = document.getElementById("card-progress-fill");
+    const phase = document.getElementById("card-phase-label");
+    const totalLbl = document.getElementById("card-total-label");
+    const kicker = document.getElementById("card-kicker");
+    const question = document.getElementById("card-question");
+    const options = document.getElementById("card-options");
+    const prevBtn = document.getElementById("btn-card-prev");
+
+    fill.style.width = `${((pasoActual + 1) / TOTAL_PASOS) * 100}%`;
+    totalLbl.textContent = `${pasoActual + 1} / ${TOTAL_PASOS}`;
+    prevBtn.disabled = pasoActual === 0;
+    options.innerHTML = "";
+
+    if (enMental) {
+      const item = preguntasMentales[pasoActual];
+      phase.textContent = `Protocolo Mental · ${pasoActual + 1} de ${preguntasMentales.length}`;
+      kicker.textContent = item.titulo;
+      question.textContent = item.q;
+      options.className = "freq-grid";
+
+      ESCALA_FRECUENCIA.forEach(({ v, label }) => {
+        const mapped10 = v * 2;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt-btn" + (respuestas[item.id] === mapped10 ? " selected" : "");
+        btn.innerHTML = `<span>${label}</span><span class="opt-num">${v}/5</span>`;
+        btn.onclick = () => {
+          respuestas[item.id] = mapped10;
+          avanzarTarjeta();
+        };
+        options.appendChild(btn);
+      });
+    } else {
+      const idxS = pasoActual - preguntasMentales.length;
+      const key = `s${idxS + 1}`;
+      phase.textContent = `Soporte Estructural · ${idxS + 1} de ${factoresEstructurales.length}`;
+      kicker.textContent = "Califica del 0 al 10 tu cumplimiento real";
+      question.textContent = factoresEstructurales[idxS];
+      options.className = "num-grid";
+
+      for (let val = 0; val <= 10; val++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "num-btn" + (respuestas[key] === val ? " selected" : "");
+        btn.textContent = val;
+        btn.onclick = () => {
+          respuestas[key] = val;
+          avanzarTarjeta();
+        };
+        options.appendChild(btn);
+      }
     }
+  }
 
-    function claveHistorialLocalAtleta() {
-        const id = (currentAthlete && currentAthlete.id) ? String(currentAthlete.id).trim().toLowerCase() : "default";
-        return `entulimite_hist_${id}`;
+  function avanzarTarjeta() {
+    if (pasoActual < TOTAL_PASOS - 1) {
+      pasoActual++;
+      renderTarjeta();
+    } else {
+      document.getElementById("cards-stage").classList.add("hidden");
+      document.getElementById("final-stage").classList.remove("hidden");
+      setTimeout(resizeCanvas, 50);
     }
+  }
 
-    function obtenerHistorialLocal() {
-        try {
-            const raw = localStorage.getItem(claveHistorialLocalAtleta());
-            const arr = raw ? JSON.parse(raw) : [];
-            return Array.isArray(arr) ? arr : [];
-        } catch (err) {
-            return [];
-        }
+  function retrocederTarjeta() {
+    if (pasoActual > 0) {
+      pasoActual--;
+      renderTarjeta();
     }
+  }
 
-    function guardarRegistroEnHistorialLocal(registro) {
-        try {
-            const arr = obtenerHistorialLocal();
-            arr.push(registro);
-            localStorage.setItem(claveHistorialLocalAtleta(), JSON.stringify(arr.slice(-30)));
-            return arr;
-        } catch (err) {
-            return [registro];
-        }
+  function volverAUltimaTarjeta() {
+    document.getElementById("final-stage").classList.add("hidden");
+    document.getElementById("cards-stage").classList.remove("hidden");
+    pasoActual = TOTAL_PASOS - 1;
+    renderTarjeta();
+  }
+
+  // Firma
+  function cambiarModoFirma(modo) {
+    modoFirmaActual = modo;
+    if (modo === 'draw') {
+      document.getElementById("contenedor-canvas").classList.remove("hidden");
+      document.getElementById("contenedor-texto").classList.add("hidden");
+      document.getElementById("tab-draw").style.backgroundColor = "var(--primary)";
+      document.getElementById("tab-text").style.backgroundColor = "#6c757d";
+      resizeCanvas();
+    } else {
+      document.getElementById("contenedor-canvas").classList.add("hidden");
+      document.getElementById("contenedor-texto").classList.remove("hidden");
+      document.getElementById("tab-text").style.backgroundColor = "var(--primary)";
+      document.getElementById("tab-draw").style.backgroundColor = "#6c757d";
     }
+  }
 
-    function obtenerMejorVersionGuardada(serverData) {
-        if (serverData && Array.isArray(serverData.best_version) && serverData.best_version.length === 5) {
-            return serverData.best_version.map(v => Math.max(0, Math.min(10, parseInt(v) || 5)));
-        }
-        try {
-            const raw = localStorage.getItem(claveMejorVersionAtleta());
-            if (raw) {
-                const parsed = JSON.parse(raw);
-                if (Array.isArray(parsed) && parsed.length === 5) {
-                    return parsed.map(v => Math.max(0, Math.min(10, parseInt(v) || 5)));
-                }
-            }
-        } catch (err) {}
-        return [5, 5, 5, 5, 5];
+  const canvas = document.getElementById("sig-canvas");
+  const ctx = canvas.getContext("2d");
+  let painting = false;
+
+  function resizeCanvas() {
+    if (canvas && canvas.offsetWidth > 0) {
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
     }
+  }
+  window.addEventListener("load", resizeCanvas);
 
-    function guardarMejorVersionLocal(valoresBest) {
-        try {
-            localStorage.setItem(claveMejorVersionAtleta(), JSON.stringify(valoresBest));
-        } catch (err) {}
+  function startPosition(e) { painting = true; draw(e); }
+  function endPosition() { painting = false; ctx.beginPath(); }
+  function draw(e) {
+    if (!painting) return;
+    ctx.lineWidth = 2; ctx.lineCap = "round"; ctx.strokeStyle = "#244777";
+    const rect = canvas.getBoundingClientRect();
+    let x = (e.clientX || (e.touches && e.touches[0].clientX)) - rect.left;
+    let y = (e.clientY || (e.touches && e.touches[0].clientY)) - rect.top;
+    ctx.lineTo(x, y); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x, y);
+  }
+  if (canvas) {
+    canvas.addEventListener("mousedown", startPosition);
+    canvas.addEventListener("mouseup", endPosition);
+    canvas.addEventListener("mousemove", draw);
+    canvas.addEventListener("touchstart", startPosition);
+    canvas.addEventListener("touchend", endPosition);
+    canvas.addEventListener("touchmove", draw);
+  }
+  function limpiarFirma() { ctx.clearRect(0, 0, canvas.width, canvas.height); }
+
+  function obtenerClaseSemaforo(valor) {
+    let v = parseFloat(valor);
+    if (v >= 8) return 'semaforo-verde';
+    if (v >= 5) return 'semaforo-amarillo';
+    return 'semaforo-rojo';
+  }
+
+  // Auto-llenar correo si viene desde Espacio del Atleta (?atleta=...)
+  window.addEventListener("DOMContentLoaded", () => {
+    const params = new URLSearchParams(window.location.search);
+    const idUrl = (params.get("atleta") || "").trim();
+    if (idUrl) {
+      document.getElementById("id_atleta").value = idUrl;
     }
+  });
 
-    function cargarMejorVersionEnSliders(valoresBest) {
-        pilaresMentalesEvol.forEach((p, idx) => {
-            const val = valoresBest[idx] !== undefined ? valoresBest[idx] : 5;
-            const inputBest = document.getElementById(`m_best_${p.id}`);
-            if (inputBest) {
-                inputBest.value = val;
-                actualizarPilarMental(p.id);
-            }
-        });
+  async function validarAtleta() {
+    let id = document.getElementById("id_atleta").value.trim();
+    let msgDiv = document.getElementById("auth-msg");
+    if (!id) {
+      msgDiv.innerHTML = `<div class="alert alert-error">Por favor ingresa un correo electrónico válido.</div>`;
+      return;
     }
-
-    function formatearDifMejorVersion(best, hard) {
-        const diff = parseFloat((hard - best).toFixed(1));
-        if (diff === 0) return "0.0 (Al nivel de tu mejor versión)";
-        if (diff > 0) return `+${diff.toFixed(1)} (Arriba de tu mejor versión)`;
-        return `${diff.toFixed(1)} vs tu mejor versión`;
-    }
-
-    function obtenerClaseVsMejorVersion(best, hard) {
-        const diff = hard - best;
-        if (diff >= 0) return "mv-sostenido";
-        if (diff >= -2) return "mv-leve";
-        return "mv-caida";
-    }
-
-    const mentalContainer = document.getElementById("mental-sliders");
-    pilaresMentalesEvol.forEach((p) => {
-        mentalContainer.innerHTML += `
-            <div class="pilar-card">
-                <div class="pilar-titulo">${p.nombre} — <span style="font-weight: normal; color: #555;">${p.detalle}</span></div>
-                <div class="pilar-subgrid">
-                    <div class="slider-box">
-                        <div class="slider-top">
-                            <span>Tu mejor versión (guardada)</span>
-                            <span id="vm_best_${p.id}" class="slider-val">5</span>
-                        </div>
-                        <div class="slider-row">
-                            <input type="range" min="0" max="10" value="5" id="m_best_${p.id}" oninput="actualizarPilarMental(${p.id})">
-                        </div>
-                    </div>
-                    <div class="slider-box">
-                        <div class="slider-top">
-                            <span>Peor momento / momento difícil o error</span>
-                            <span id="vm_hard_${p.id}" class="slider-val">5</span>
-                        </div>
-                        <div class="slider-row">
-                            <input type="range" min="0" max="10" value="5" id="m_hard_${p.id}" oninput="actualizarPilarMental(${p.id})">
-                        </div>
-                    </div>
-                </div>
-                <div class="pilar-resumen">
-                    Distancia a tu mejor versión: <strong id="p_dist_mv_${p.id}">0.0 (Al nivel de tu mejor versión)</strong>
-                </div>
-            </div>
-        `;
-    });
-
-    function actualizarPilarMental(id) {
-        const best = parseInt(document.getElementById(`m_best_${id}`).value) || 0;
-        const hard = parseInt(document.getElementById(`m_hard_${id}`).value) || 0;
-        document.getElementById(`vm_best_${id}`).innerText = best;
-        document.getElementById(`vm_hard_${id}`).innerText = hard;
-        document.getElementById(`p_dist_mv_${id}`).innerText = formatearDifMejorVersion(best, hard);
-    }
-
-    const factoresEstructurales = [
-        "1. Cumplo mis horas de sueño acorde a mi edad",
-        "2. Alimentación apropiada",
-        "3. Asistencia y puntualidad",
-        "4. Obediencia entrenamientos",
-        "5. Buena actitud",
-        "6. Dominio del aspecto técnico",
-        "7. Dominio del aspecto táctico",
-        "8. Resistencia física",
-        "9. Flexibilidad requerida",
-        "10. Fuerza / potencia requerida",
-        "11. Agilidad y reacción requerida",
-        "12. Me Esfuerzo al 100%",
-        "13. Disfrute siempre",
-        "14. Salud física al 100% (sin lesión ni dolor residual o crónico)"
-    ];
-
-    const structContainer = document.getElementById("structural-sliders");
-    factoresEstructurales.forEach((factor, index) => {
-        let num = index + 1;
-        structContainer.innerHTML += `
-            <div class="slider-container">
-                <label>${factor}</label>
-                <input type="range" min="0" max="10" value="5" id="s${num}" oninput="updateVal('s${num}', 'vs${num}')">
-                <span id="vs${num}" class="slider-val">5</span>
-            </div>
-        `;
-    });
-
-    function updateVal(sliderId, valId) {
-        document.getElementById(valId).innerText = document.getElementById(sliderId).value;
-    }
-
-    function actualizarTipoRegistro() {
-        const selectEl = document.getElementById("tipo_registro");
-        tipoEvaluacionGlobal = selectEl ? selectEl.value : "Evaluación";
-        const esEvolucion = tipoEvaluacionGlobal === "Evolución";
-
+    msgDiv.innerHTML = "Verificando acceso...";
+    try {
+      let response = await fetch(`${WEB_APP_URL}?action=check_athlete&id=${encodeURIComponent(id)}`);
+      let data = await response.json();
+      if (data.exists) {
+        currentAthlete = { id: id, nombre: data.nombre, equipo: data.equipo, isInitial: data.isInitial };
+        tipoEvaluacionGlobal = data.isInitial ? "Evaluación Inicial" : "Evaluación de Seguimiento";
         document.getElementById("form-tipo-eval").innerText = `${tipoEvaluacionGlobal} | Mind-Check`;
-        if (currentAthlete && currentAthlete.nombre) {
-            document.getElementById("athlete-info").innerText = `Atleta: ${currentAthlete.nombre} | Equipo/Disciplina: ${currentAthlete.equipo} | Tipo: ${tipoEvaluacionGlobal}`;
-        }
+        document.getElementById("step-auth").classList.add("hidden");
+        document.getElementById("eval-form").classList.remove("hidden");
+        document.getElementById("athlete-info").innerText = `Atleta: ${data.nombre} | Equipo: ${data.equipo} (${tipoEvaluacionGlobal})`;
+        pasoActual = 0;
+        renderTarjeta();
+      } else {
+        msgDiv.innerHTML = `<div class="alert alert-error">Correo no encontrado o inactivo en la base de datos.</div>`;
+      }
+    } catch (e) {
+      msgDiv.innerHTML = `<div class="alert alert-error">Error de conexión con el servidor. Intenta de nuevo.</div>`;
+    }
+  }
 
-        document.getElementById("mental-eval-mode").classList.toggle("hidden", esEvolucion);
-        document.getElementById("mental-evol-mode").classList.toggle("hidden", !esEvolucion);
-        document.getElementById("seccion-estructural-form").classList.toggle("hidden", esEvolucion);
+  async function enviarEvaluacion(e) {
+    e.preventDefault();
+    let btn = document.getElementById("btn-submit");
+    btn.innerText = "Generando ficha oficial...";
+    btn.disabled = true;
+
+    let firmaFinal = "";
+    let sigBoxAtleta = document.getElementById("sig-box-atleta");
+    if (modoFirmaActual === 'draw') {
+      firmaFinal = canvas.toDataURL();
+      sigBoxAtleta.innerHTML = `<img src="${firmaFinal}" style="max-height: 45px; display: block; margin: 0 auto;"><span style="font-size:0.75rem;">Firma Atleta</span>`;
+    } else {
+      let nombreEscrito = document.getElementById("sig-text-input").value.trim() || currentAthlete.nombre;
+      firmaFinal = "Firma: " + nombreEscrito;
+      sigBoxAtleta.innerHTML = `<div style="font-family: 'Brush Script MT', cursive, sans-serif; font-size: 1.1rem; color: #244777;">${nombreEscrito}</div><span style="font-size:0.75rem;">Firma Atleta</span>`;
     }
 
-    function renderMatrizZonas(zonaActivaId) {
-        const contenedor = document.getElementById("zonas-completas");
-        contenedor.innerHTML = catalogoZonas.map(z => {
-            const esActiva = z.id === zonaActivaId;
-            return `
-                <div class="zona-card ${esActiva ? 'activa' : ''}">
-                    <div class="zona-card-header">
-                        <span class="zona-card-titulo">${z.titulo}</span>
-                        ${esActiva ? '<span class="badge-zona-actual">Zona Asignada</span>' : ''}
-                    </div>
-                    <p class="zona-card-desc">${z.desc}</p>
-                    <p class="zona-card-est"><strong>Estrategia / Acción Recomendada:</strong> ${z.estrategia}</p>
-                </div>
-            `;
-        }).join("");
+    let payload = {
+      id_atleta: currentAthlete.id,
+      deporte_equipo: currentAthlete.equipo,
+      cadencia: tipoEvaluacionGlobal,
+      p1: respuestas.p1 ?? 0,
+      p2: respuestas.p2 ?? 0,
+      p3: respuestas.p3 ?? 0,
+      p4: respuestas.p4 ?? 0,
+      p5: respuestas.p5 ?? 0,
+      micro_objetivo: document.getElementById("micro_objetivo").value,
+      firma_url: firmaFinal
+    };
+
+    let valoresMentalArr = [payload.p1, payload.p2, payload.p3, payload.p4, payload.p5];
+    let valoresEstrucArr = [];
+    for (let i = 1; i <= 14; i++) {
+      const val = respuestas[`s${i}`] ?? 0;
+      payload[`s${i}`] = val;
+      valoresEstrucArr.push(val);
     }
 
-    function cambiarModoFirma(modo) {
-        modoFirmaActual = modo;
-        if(modo === 'draw') {
-            document.getElementById("contenedor-canvas").classList.remove("hidden");
-            document.getElementById("contenedor-texto").classList.add("hidden");
-            document.getElementById("tab-draw").style.backgroundColor = "var(--primary)";
-            document.getElementById("tab-text").style.backgroundColor = "#6c757d";
-            resizeCanvas();
-        } else {
-            document.getElementById("contenedor-canvas").classList.add("hidden");
-            document.getElementById("contenedor-texto").classList.remove("hidden");
-            document.getElementById("tab-text").style.backgroundColor = "var(--primary)";
-            document.getElementById("tab-draw").style.backgroundColor = "#6c757d";
-        }
-    }
+    try {
+      let response = await fetch(WEB_APP_URL, { method: "POST", body: JSON.stringify(payload) });
+      let result = await response.json();
 
-    const canvas = document.getElementById("sig-canvas");
-    const ctx = canvas.getContext("2d");
-    let painting = false;
+      if (result.status === "success") {
+        document.getElementById("eval-form").classList.add("hidden");
+        document.getElementById("report-view").classList.remove("hidden");
 
-    function resizeCanvas() {
-        if(!canvas) return;
-        const w = canvas.offsetWidth || 680;
-        const h = 130;
-        if (canvas.width !== w || canvas.height !== h) {
-            const snapshot = tieneTrazoFirma ? canvas.toDataURL() : null;
-            canvas.width = w;
-            canvas.height = h;
-            if (snapshot) {
-                const img = new Image();
-                img.onload = () => ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                img.src = snapshot;
-            }
-        }
-    }
-    window.addEventListener("load", resizeCanvas);
+        document.getElementById("rep-fecha").innerText = "FECHA: " + new Date().toLocaleDateString();
+        document.getElementById("rep-tipo-eval").innerText = tipoEvaluacionGlobal;
+        document.getElementById("rep-nombre").innerText = currentAthlete.nombre;
+        document.getElementById("rep-equipo").innerText = currentAthlete.equipo;
+        document.getElementById("rep-objetivo").innerText = payload.micro_objetivo || "Sin micro-objetivo especificado.";
 
-    function startPosition(e) {
-        resizeCanvas();
-        painting = true;
-        tieneTrazoFirma = true;
-        draw(e);
-    }
-    function endPosition() { painting = false; ctx.beginPath(); }
-    function draw(e) {
-        if (!painting) return;
-        ctx.lineWidth = 2.2; ctx.lineCap = "round"; ctx.strokeStyle = "#244777";
-        const rect = canvas.getBoundingClientRect();
-        const clientX = e.clientX !== undefined ? e.clientX : (e.touches && e.touches[0] && e.touches[0].clientX);
-        const clientY = e.clientY !== undefined ? e.clientY : (e.touches && e.touches[0] && e.touches[0].clientY);
-        if (clientX === undefined || clientY === undefined) return;
-        let x = (clientX - rect.left) * (canvas.width / (rect.width || 1));
-        let y = (clientY - rect.top) * (canvas.height / (rect.height || 1));
-        ctx.lineTo(x, y); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x, y);
-    }
-
-    if(canvas) {
-        canvas.addEventListener("mousedown", startPosition);
-        canvas.addEventListener("mouseup", endPosition);
-        canvas.addEventListener("mousemove", draw);
-        canvas.addEventListener("touchstart", startPosition, { passive: true });
-        canvas.addEventListener("touchend", endPosition);
-        canvas.addEventListener("touchmove", draw, { passive: true });
-    }
-
-    function limpiarFirma() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        tieneTrazoFirma = false;
-    }
-
-    function obtenerClaseSemaforo(valor) {
-        let v = parseFloat(valor);
-        if (v >= 8) return 'semaforo-verde';
-        if (v >= 5) return 'semaforo-amarillo';
-        return 'semaforo-rojo';
-    }
-
-    function renderRadarChart(detalleMental) {
-        if (chartRadarInst) chartRadarInst.destroy();
-        const radarCtx = document.getElementById("chartRadar");
-        if (!radarCtx) return;
-
-        const labels = pilaresMentalesEvol.map(p => p.corto);
-        const dataBest = detalleMental.map(item => item.mejorVersion);
-        const dataHard = detalleMental.map(item => item.momentoDificil);
-        const dataPrime = pilaresMentalesEvol.map(() => 10);
-
-        chartRadarInst = new Chart(radarCtx.getContext("2d"), {
-            type: "radar",
-            data: {
-                labels: labels,
-                datasets: [
-                    {
-                        label: "Mejor Versión",
-                        data: dataBest,
-                        borderColor: "#244777",
-                        backgroundColor: "rgba(36, 71, 119, 0.20)",
-                        borderWidth: 2,
-                        pointBackgroundColor: "#244777"
-                    },
-                    {
-                        label: "Peor Momento / Error",
-                        data: dataHard,
-                        borderColor: "#c5221f",
-                        backgroundColor: "rgba(197, 34, 31, 0.16)",
-                        borderWidth: 2,
-                        pointBackgroundColor: "#c5221f"
-                    },
-                    {
-                        label: "Indicador Prime (10)",
-                        data: dataPrime,
-                        borderColor: "#137333",
-                        backgroundColor: "rgba(19, 115, 51, 0.05)",
-                        borderWidth: 1.5,
-                        borderDash: [5, 5],
-                        pointRadius: 2
-                    }
-                ]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                scales: {
-                    r: {
-                        min: 0,
-                        max: 10,
-                        ticks: {
-                            stepSize: 2,
-                            backdropColor: "transparent"
-                        },
-                        pointLabels: {
-                            font: { size: 11, weight: "600" },
-                            color: "#1A1C1E"
-                        }
-                    }
-                },
-                plugins: {
-                    legend: {
-                        position: "bottom",
-                        labels: { boxWidth: 14, font: { size: 11 } }
-                    }
-                }
-            }
+        let tablaMentalHtml = `<tr><th>Pilar / Puntuación</th><th style="text-align:center;">Pts (0-10)</th></tr>`;
+        preguntasMentales.forEach((p, idx) => {
+          let val = valoresMentalArr[idx];
+          tablaMentalHtml += `<tr><td>${p.titulo}</td><td style="text-align:center;font-weight:bold;" class="${obtenerClaseSemaforo(val)}">${val}</td></tr>`;
         });
-    }
+        document.getElementById("tabla-rep-mental").innerHTML = tablaMentalHtml;
 
-    function actualizarProgresoEvolucion(historyArray, mentalPorcActual) {
-        const elTexto = document.getElementById("texto-progreso-evol");
-        if (!elTexto) return;
-
-        if (!Array.isArray(historyArray) || historyArray.length < 2) {
-            elTexto.innerText = "Primer registro de evolución capturado. Al realizar futuras evoluciones aquí verás el cambio frente a tu registro anterior y en la Gráfica 1 verás toda tu trayectoria.";
-            return;
-        }
-
-        const previo = historyArray[historyArray.length - 2];
-        const prevMental = parseFloat(previo.mental);
-        if (isNaN(prevMental)) {
-            elTexto.innerText = "Historial longitudinal actualizado en la Gráfica 1.";
-            return;
-        }
-
-        const delta = parseFloat((parseFloat(mentalPorcActual) - prevMental).toFixed(1));
-        const etiquetaPrev = previo.label || previo.month || "registro anterior";
-        if (delta > 0) {
-            elTexto.innerHTML = `Subiste <strong>+${delta} puntos porcentuales</strong> respecto a tu registro anterior (${etiquetaPrev}: ${prevMental}% → actual: ${mentalPorcActual}%).`;
-        } else if (delta < 0) {
-            elTexto.innerHTML = `Variación de <strong>${delta} puntos porcentuales</strong> respecto a tu registro anterior (${etiquetaPrev}: ${prevMental}% → actual: ${mentalPorcActual}%).`;
-        } else {
-            elTexto.innerHTML = `Mantuviste tu nivel (<strong>0.0 pts</strong> de cambio) respecto a tu registro anterior (${etiquetaPrev}: ${prevMental}%).`;
-        }
-    }
-
-    async function validarAtleta() {
-        let id = document.getElementById("id_atleta").value.trim();
-        let msgDiv = document.getElementById("auth-msg");
-        if(!id) { msgDiv.innerHTML = `<div class="alert alert-error">Por favor ingresa un correo electrónico válido.</div>`; return; }
-        msgDiv.innerHTML = "Verificando acceso...";
-        try {
-            let response = await fetch(`${WEB_APP_URL}?action=check_athlete&id=${encodeURIComponent(id)}`);
-            let data = await response.json();
-            if(data.exists) {
-                currentAthlete = { id: id, nombre: data.nombre, equipo: data.equipo, isInitial: data.isInitial };
-                const valorSugerido = data.isInitial ? "Evaluación" : "Evolución";
-                document.getElementById("tipo_registro").value = valorSugerido;
-
-                const mejorVersionGuardada = obtenerMejorVersionGuardada(data);
-                cargarMejorVersionEnSliders(mejorVersionGuardada);
-
-                document.getElementById("step-auth").classList.add("hidden");
-                document.getElementById("eval-form").classList.remove("hidden");
-                actualizarTipoRegistro();
-                setTimeout(resizeCanvas, 50);
-            } else {
-                msgDiv.innerHTML = `<div class="alert alert-error">Correo no encontrado o inactivo en la base de datos.</div>`;
-            }
-        } catch(e) {
-            msgDiv.innerHTML = `<div class="alert alert-error">Error de conexión con el servidor. Intenta de nuevo.</div>`;
-        }
-    }
-
-    async function enviarEvaluacion(e) {
-        e.preventDefault();
-        let btn = document.getElementById("btn-submit");
-        btn.innerText = "Generando ficha oficial...";
-        btn.disabled = true;
-
-        tipoEvaluacionGlobal = document.getElementById("tipo_registro").value || "Evaluación";
-        const esEvolucion = tipoEvaluacionGlobal === "Evolución";
-
-        let firmaFinal = "";
-        let sigBoxAtleta = document.getElementById("sig-box-atleta");
-        
-        if (modoFirmaActual === 'draw') {
-            resizeCanvas();
-            firmaFinal = tieneTrazoFirma ? canvas.toDataURL("image/png") : "";
-            if (firmaFinal && firmaFinal.startsWith("data:image/")) {
-                sigBoxAtleta.innerHTML = `<img src="${firmaFinal}" alt="Firma del atleta" style="max-height: 46px; max-width: 100%; object-fit: contain; display: block; margin: 0 auto 2px auto;"><span style="font-size:0.75rem;">Firma Atleta</span>`;
-            } else {
-                sigBoxAtleta.innerHTML = `<span style="font-size:0.78rem; color:#777;">Sin trazo registrado</span><span style="font-size:0.75rem;">Firma Atleta</span>`;
-            }
-        } else {
-            let nombreEscrito = document.getElementById("sig-text-input").value.trim() || currentAthlete.nombre;
-            firmaFinal = "Firma: " + nombreEscrito;
-            sigBoxAtleta.innerHTML = `<div style="font-family: 'Brush Script MT', cursive, sans-serif; font-size: 1.15rem; color: #244777;">${nombreEscrito}</div><span style="font-size:0.75rem;">Firma Atleta</span>`;
-        }
-
-        let payload = {
-            id_atleta: currentAthlete.id,
-            deporte_equipo: currentAthlete.equipo,
-            cadencia: tipoEvaluacionGlobal,
-            micro_objetivo: document.getElementById("micro_objetivo").value,
-            firma_url: firmaFinal
-        };
-
-        let valoresMentalEvalArr = [];
-        let detalleMentalEvol = [];
-
-        if (!esEvolucion) {
-            for (let i = 1; i <= 5; i++) {
-                const valM = parseInt(document.getElementById(`p${i}`).value) || 0;
-                payload[`p${i}`] = valM;
-                valoresMentalEvalArr.push(valM);
-            }
-        } else {
-            detalleMentalEvol = pilaresMentalesEvol.map((p) => {
-                const best = parseInt(document.getElementById(`m_best_${p.id}`).value) || 0;
-                const hard = parseInt(document.getElementById(`m_hard_${p.id}`).value) || 0;
-                const prom = parseFloat(((best + hard) / 2).toFixed(1));
-                return {
-                    id: p.id,
-                    nombre: p.nombre,
-                    mejorVersion: best,
-                    momentoDificil: hard,
-                    promedio: prom
-                };
-            });
-            guardarMejorVersionLocal(detalleMentalEvol.map(item => item.mejorVersion));
-            payload.p1 = detalleMentalEvol[0].promedio;
-            payload.p2 = detalleMentalEvol[1].promedio;
-            payload.p3 = detalleMentalEvol[2].promedio;
-            payload.p4 = detalleMentalEvol[3].promedio;
-            payload.p5 = detalleMentalEvol[4].promedio;
-            payload.mental_detalle = detalleMentalEvol;
-        }
-
-        let valoresEstrucArr = [];
-        for (let i = 1; i <= 14; i++) {
-            const valSlider = esEvolucion ? 0 : (parseInt(document.getElementById(`s${i}`).value) || 0);
-            payload[`s${i}`] = valSlider;
-            valoresEstrucArr.push(valSlider);
-        }
-
-        try {
-            let response = await fetch(WEB_APP_URL, { method: "POST", body: JSON.stringify(payload) });
-            let result = await response.json();
-
-            if(result.status === "success") {
-                document.getElementById("eval-form").classList.add("hidden");
-                document.getElementById("report-view").classList.remove("hidden");
-
-                document.getElementById("rep-fecha").innerText = "FECHA: " + new Date().toLocaleDateString();
-                document.getElementById("rep-tipo-eval").innerText = tipoEvaluacionGlobal;
-                document.getElementById("rep-nombre").innerText = currentAthlete.nombre;
-                document.getElementById("rep-equipo").innerText = currentAthlete.equipo;
-                document.getElementById("rep-objetivo").innerText = payload.micro_objetivo || "Sin micro-objetivo especificado.";
-
-                const bloqueRepEstruc = document.getElementById("bloque-rep-estructural");
-                const bloqueEvolPrime = document.getElementById("bloque-evolucion-prime");
-                const bloqueZonasRep = document.getElementById("bloque-zonas-rep");
-                const bloqueGraficaEstruc = document.getElementById("bloque-grafica-estruc");
-
-                let mentalPorc = 0;
-                let estrucPorcActual = 0;
-                let pctBestActual = null;
-                let pctHardActual = null;
-
-                if (!esEvolucion) {
-                    document.getElementById("rep-titulo-mental").innerText = "1. Protocolo Mental (Detalle de Respuestas)";
-                    let tablaMentalHtml = `<tr><th>Pilar / Puntuación</th><th style="width: 15%; text-align:center;">Pts (0-10)</th></tr>`;
-                    nombresPilaresEval.forEach((nombre, idx) => {
-                        let val = valoresMentalEvalArr[idx];
-                        let claseSemaforo = obtenerClaseSemaforo(val);
-                        tablaMentalHtml += `<tr><td>${nombre}</td><td style="text-align:center;font-weight:bold;" class="${claseSemaforo}">${val}</td></tr>`;
-                    });
-                    document.getElementById("tabla-rep-mental").innerHTML = tablaMentalHtml;
-
-                    const mentalSum = valoresMentalEvalArr.reduce((a, b) => a + b, 0);
-                    mentalPorc = parseFloat(((mentalSum / 50) * 100).toFixed(1));
-
-                    bloqueRepEstruc.classList.remove("hidden");
-                    bloqueEvolPrime.classList.add("hidden");
-                    bloqueZonasRep.classList.remove("hidden");
-                    bloqueGraficaEstruc.classList.remove("hidden");
-
-                    let tablaEstrucHtml = `<tr><th>Factor Estructural / Puntuación</th><th style="width: 15%; text-align:center;">Pts (0-10)</th></tr>`;
-                    factoresEstructurales.forEach((nombre, idx) => {
-                        let val = valoresEstrucArr[idx];
-                        let claseSemaforo = obtenerClaseSemaforo(val);
-                        tablaEstrucHtml += `<tr><td>${nombre}</td><td style="text-align:center;font-weight:bold;" class="${claseSemaforo}">${val}</td></tr>`;
-                    });
-                    document.getElementById("tabla-rep-estruc").innerHTML = tablaEstrucHtml;
-
-                    const estrucSum = valoresEstrucArr.reduce((a, b) => a + b, 0);
-                    estrucPorcActual = parseFloat(((estrucSum / 140) * 100).toFixed(1));
-
-                    let zonaActivaId = "ZONA_4";
-                    if (mentalPorc >= 80 && estrucPorcActual >= 80) {
-                        zonaActivaId = "ZONA_1";
-                    } else if (mentalPorc >= 80 && estrucPorcActual < 80) {
-                        zonaActivaId = "ZONA_2";
-                    } else if (mentalPorc < 80 && estrucPorcActual >= 80) {
-                        zonaActivaId = "ZONA_3";
-                    } else {
-                        zonaActivaId = "ZONA_4";
-                    }
-                    renderMatrizZonas(zonaActivaId);
-                } else {
-                    document.getElementById("rep-titulo-mental").innerText = "1. Protocolo Mental (Mejor Versión vs. Peor Momento / Error)";
-                    let tablaMentalHtml = `
-                        <tr>
-                            <th>Pilar Mental</th>
-                            <th style="width: 15%; text-align:center;">Mejor Versión</th>
-                            <th style="width: 17%; text-align:center;">Peor Momento / Error</th>
-                            <th style="width: 24%; text-align:center;">Distancia a Mejor Versión</th>
-                        </tr>`;
-
-                    let bestSum = 0;
-                    let hardSum = 0;
-
-                    detalleMentalEvol.forEach((item) => {
-                        bestSum += item.mejorVersion;
-                        hardSum += item.momentoDificil;
-                        const claseBest = obtenerClaseSemaforo(item.mejorVersion);
-                        const claseHard = obtenerClaseSemaforo(item.momentoDificil);
-                        const diffPts = parseFloat((item.momentoDificil - item.mejorVersion).toFixed(1));
-                        const claseDiff = obtenerClaseVsMejorVersion(item.mejorVersion, item.momentoDificil);
-                        const textoDiff = diffPts === 0
-                            ? "0.0 (Igual a MV)"
-                            : (diffPts > 0 ? `+${diffPts.toFixed(1)} vs MV` : `${diffPts.toFixed(1)} vs MV`);
-
-                        tablaMentalHtml += `
-                            <tr>
-                                <td>${item.nombre}</td>
-                                <td style="text-align:center;font-weight:bold;" class="${claseBest}">${item.mejorVersion}</td>
-                                <td style="text-align:center;font-weight:bold;" class="${claseHard}">${item.momentoDificil}</td>
-                                <td style="text-align:center;font-size:0.78rem;"><span class="${claseDiff}" style="padding:2px 6px;border-radius:4px;">${textoDiff}</span></td>
-                            </tr>`;
-                    });
-                    document.getElementById("tabla-rep-mental").innerHTML = tablaMentalHtml;
-
-                    pctBestActual = parseFloat(((bestSum / 50) * 100).toFixed(1));
-                    pctHardActual = parseFloat(((hardSum / 50) * 100).toFixed(1));
-                    const diffTotalPts = parseFloat((hardSum - bestSum).toFixed(1));
-                    const diffTotalPct = ((diffTotalPts / 50) * 100).toFixed(1);
-                    const brechaPrimeBest = (bestSum - 50).toFixed(1);
-
-                    document.getElementById("rep-val-best").innerText = `${pctBestActual}% (${bestSum}/50 pts)`;
-                    document.getElementById("rep-sub-best").innerText =
-                        bestSum === 50 ? "En techo Prime (10/10)" : `Ref. Prime (10): ${brechaPrimeBest} pts`;
-
-                    const cardBest = document.getElementById("card-mejor-version");
-                    cardBest.classList.remove("mv-sostenido", "mv-leve", "mv-caida");
-                    cardBest.classList.add("mv-sostenido");
-                    document.getElementById("rep-val-best").style.color = "#244777";
-
-                    document.getElementById("rep-val-hard").innerText = `${pctHardActual}% (${hardSum}/50 pts)`;
-                    const cardHard = document.getElementById("card-vs-mejor");
-                    const valHardEl = document.getElementById("rep-val-hard");
-                    const subHardEl = document.getElementById("rep-sub-hard");
-                    cardHard.classList.remove("mv-sostenido", "mv-leve", "mv-caida");
-
-                    if (diffTotalPts >= 0) {
-                        cardHard.classList.add("mv-sostenido");
-                        valHardEl.style.color = "#137333";
-                        subHardEl.innerText = diffTotalPts === 0
-                            ? "Sostiene al 100% su Mejor Versión (0.0 pts)"
-                            : `Supera su Mejor Versión: +${diffTotalPts} pts (+${diffTotalPct}%)`;
-                    } else if (diffTotalPts >= -10) {
-                        cardHard.classList.add("mv-leve");
-                        valHardEl.style.color = "#b06000";
-                        subHardEl.innerText = `Distancia a su Mejor Versión: ${diffTotalPts} pts (${diffTotalPct}%)`;
-                    } else {
-                        cardHard.classList.add("mv-caida");
-                        valHardEl.style.color = "#c5221f";
-                        subHardEl.innerText = `Caída vs. Mejor Versión: ${diffTotalPts} pts (${diffTotalPct}%)`;
-                    }
-
-                    renderRadarChart(detalleMentalEvol);
-
-                    const mentalSum = detalleMentalEvol.reduce((acc, item) => acc + item.promedio, 0);
-                    mentalPorc = parseFloat(((mentalSum / 50) * 100).toFixed(1));
-
-                    bloqueRepEstruc.classList.add("hidden");
-                    bloqueEvolPrime.classList.remove("hidden");
-                    bloqueZonasRep.classList.add("hidden");
-                    bloqueGraficaEstruc.classList.add("hidden");
-                }
-
-                const mesesNombres = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
-                const ahora = new Date();
-                const mesActualStr = mesesNombres[ahora.getMonth()];
-                const horaMinStr = `${String(ahora.getHours()).padStart(2,'0')}:${String(ahora.getMinutes()).padStart(2,'0')}`;
-
-                const registroActual = {
-                    year: ahora.getFullYear(),
-                    month: mesActualStr,
-                    label: `${tipoEvaluacionGlobal === "Evolución" ? "Evol" : "Eval"} (${mesActualStr} ${horaMinStr})`,
-                    tipo: tipoEvaluacionGlobal,
-                    mental: mentalPorc,
-                    estruc: estrucPorcActual,
-                    bestPct: pctBestActual,
-                    hardPct: pctHardActual
-                };
-
-                const histLocal = guardarRegistroEnHistorialLocal(registroActual);
-
-                let historialFinal = [];
-                if (Array.isArray(result.history) && result.history.length > 0) {
-                    historialFinal = result.history.map((item, idx) => ({
-                        year: item.year || ahora.getFullYear(),
-                        month: item.month || mesActualStr,
-                        label: item.label || `#${idx + 1} (${item.month || mesActualStr})`,
-                        mental: parseFloat(item.mental) || 0,
-                        estruc: parseFloat(item.estruc) || 0,
-                        bestPct: item.bestPct !== undefined ? parseFloat(item.bestPct) : null,
-                        hardPct: item.hardPct !== undefined ? parseFloat(item.hardPct) : null
-                    }));
-                    // Si el servidor solo devolvió 1 registro pero en local ya hay más de este atleta, conservamos el historial local
-                    if (historialFinal.length === 1 && histLocal.length > 1) {
-                        historialFinal = histLocal;
-                    }
-                } else {
-                    historialFinal = histLocal;
-                }
-
-                if (esEvolucion) {
-                    actualizarProgresoEvolucion(historialFinal, mentalPorc);
-                }
-
-                renderRealCronologyChart(historialFinal, esEvolucion);
-            } else {
-                alert("Error al guardar: " + result.message);
-                btn.innerText = "Generar Ficha de Reporte Oficial";
-                btn.disabled = false;
-            }
-        } catch(err) {
-            alert("Error de red al procesar el reporte.");
-            btn.innerText = "Generar Ficha de Reporte Oficial";
-            btn.disabled = false;
-        }
-    }
-
-    function renderRealCronologyChart(historyArray, esEvolucion) {
-        if (!historyArray || !Array.isArray(historyArray) || historyArray.length === 0) {
-            return;
-        }
-
-        const labels = historyArray.map((item, idx) => item.label || item.month || `Reg ${idx + 1}`);
-        const dataM = historyArray.map(item => parseFloat(item.mental) || 0);
-        const dataE = historyArray.map(item => parseFloat(item.estruc) || 0);
-
-        if (chartMentalInst) chartMentalInst.destroy();
-        if (chartEstrucInst) chartEstrucInst.destroy();
-
-        const commonOptions = {
-            responsive: true,
-            maintainAspectRatio: false,
-            scales: { y: { min: 0, max: 100 } },
-            plugins: {
-                legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } }
-            }
-        };
-
-        const datasetsMental = [
-            {
-                label: '% Promedio Mental',
-                data: dataM,
-                borderColor: '#244777',
-                backgroundColor: 'rgba(36, 71, 119, 0.12)',
-                borderWidth: 2,
-                fill: true,
-                tension: 0.2
-            }
-        ];
-
-        if (esEvolucion) {
-            document.getElementById("titulo-grafica-mental").innerText = "GRÁFICA 1: EVOLUCIÓN EN EL TIEMPO — MEJOR VERSIÓN VS. PEOR MOMENTO (%)";
-            const tieneBest = historyArray.some(i => i.bestPct !== null && i.bestPct !== undefined && !isNaN(parseFloat(i.bestPct)));
-            const tieneHard = historyArray.some(i => i.hardPct !== null && i.hardPct !== undefined && !isNaN(parseFloat(i.hardPct)));
-
-            if (tieneBest) {
-                datasetsMental.push({
-                    label: '% Mejor Versión',
-                    data: historyArray.map(i => i.bestPct !== null && i.bestPct !== undefined ? parseFloat(i.bestPct) : null),
-                    borderColor: '#137333',
-                    backgroundColor: 'transparent',
-                    borderWidth: 2,
-                    borderDash: [4, 4],
-                    tension: 0.2,
-                    spanGaps: true
-                });
-            }
-            if (tieneHard) {
-                datasetsMental.push({
-                    label: '% Peor Momento / Error',
-                    data: historyArray.map(i => i.hardPct !== null && i.hardPct !== undefined ? parseFloat(i.hardPct) : null),
-                    borderColor: '#c5221f',
-                    backgroundColor: 'transparent',
-                    borderWidth: 2,
-                    tension: 0.2,
-                    spanGaps: true
-                });
-            }
-        } else {
-            document.getElementById("titulo-grafica-mental").innerText = "GRÁFICA 1: EVOLUCIÓN DE PROTOCOLO MENTAL (0 a 50 pts / % Mental)";
-        }
-
-        chartMentalInst = new Chart(document.getElementById('chartMental').getContext('2d'), {
-            type: 'line',
-            data: { labels: labels, datasets: datasetsMental },
-            options: commonOptions
+        let tablaEstrucHtml = `<tr><th>Factor Estructural / Puntuación</th><th style="text-align:center;">Pts (0-10)</th></tr>`;
+        factoresEstructurales.forEach((nombre, idx) => {
+          let val = valoresEstrucArr[idx];
+          tablaEstrucHtml += `<tr><td>${nombre}</td><td style="text-align:center;font-weight:bold;" class="${obtenerClaseSemaforo(val)}">${val}</td></tr>`;
         });
+        document.getElementById("tabla-rep-estruc").innerHTML = tablaEstrucHtml;
 
-        if (!esEvolucion) {
-            chartEstrucInst = new Chart(document.getElementById('chartEstruc').getContext('2d'), {
-                type: 'line',
-                data: { labels: labels, datasets: [{ label: '% Estructural', data: dataE, borderColor: '#3E5F90', backgroundColor: 'rgba(62, 95, 144, 0.1)', borderWidth: 2, fill: true, tension: 0.2, spanGaps: false }] },
-                options: commonOptions
-            });
+        let mentalSum = valoresMentalArr.reduce((a, b) => parseInt(a) + parseInt(b), 0);
+        let mentalPorc = ((mentalSum / 50) * 100).toFixed(1);
+        let estrucSum = valoresEstrucArr.reduce((a, b) => parseInt(a) + parseInt(b), 0);
+        let estrucPorc = ((estrucSum / 140) * 100).toFixed(1);
+        let ifmi = ((parseFloat(mentalPorc) + parseFloat(estrucPorc)) / 2).toFixed(1);
+
+        document.getElementById("rep-mental-val").innerText = `${mentalPorc}% (${mentalSum}/50)`;
+        document.getElementById("rep-estruc-val").innerText = `${estrucPorc}% (${estrucSum}/140)`;
+        document.getElementById("rep-ifmi").innerText = `${ifmi}%`;
+
+        let zonaTitulo = "", zonaDesc = "", zonaEstrategia = "";
+        if (mentalPorc >= 80 && estrucPorc >= 80) {
+          zonaTitulo = "ZONA 1: FORTALEZA INTEGRADA";
+          zonaDesc = "Atleta constante en cuerpo y mente. Sus hábitos físicos sostienen sus rituales mentales. Alineación total.";
+          zonaEstrategia = "Afinación fina, liderazgo, simulación de escenarios de máxima presión y consolidación de hábitos. (Planificar cargas de trabajo)";
+        } else if (mentalPorc >= 80 && estrucPorc < 80) {
+          zonaTitulo = "ZONA 2: FUGA ESTRUCTURAL";
+          zonaDesc = "Mente entrenada, pero el rendimiento disminuye por fallas en la estructura deportiva entorno o físico (sueño, nutrición, descanso, salud física, etc.).";
+          zonaEstrategia = "Padres/entrenadores: El problema no es la mente, sino la falta de soporte y descanso. Ajustar la micro-rutina diaria.";
+        } else if (mentalPorc < 80 && estrucPorc >= 80) {
+          zonaTitulo = "ZONA 3: DÉFICIT AUTORREGULACIÓN";
+          zonaDesc = "Cumple con la estructura de soporte, pero carece de constancia en sus 5 rituales mentales diarios (Protocolo mental).";
+          zonaEstrategia = "Atleta: Ajustar la micro-rutina diaria y establecer anclajes cortos para automatizar confianza sin depender de lo externo ni de resultados.";
+        } else {
+          zonaTitulo = "ZONA 4: ALERTA RENDIMIENTO";
+          zonaDesc = "Vulnerabilidad crítica en hábitos de vida y en control emocional/mental. Opera bajo el mínimo funcional.";
+          zonaEstrategia = "Reestructuración: Sesión prioritaria profunda entre atleta, padres y entrenadores para reconstruir toda la base estructural y psicológica.";
         }
+
+        document.getElementById("rep-zona-titulo").innerText = zonaTitulo;
+        document.getElementById("rep-zona-desc").innerText = zonaDesc;
+        document.getElementById("rep-zona-estrategia").innerText = zonaEstrategia;
+
+        let historialFinal = result.history;
+        if (!historialFinal || historialFinal.length === 0) {
+          const mesesNombres = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+          historialFinal = [{ month: mesesNombres[new Date().getMonth()], mental: mentalPorc, estruc: estrucPorc, ifmi: ifmi }];
+        }
+        renderRealCronologyChart(historialFinal);
+      } else {
+        alert("Error al guardar: " + result.message);
+        btn.innerText = "Generar Ficha Oficial";
+        btn.disabled = false;
+      }
+    } catch (err) {
+      alert("Error de red al procesar el reporte.");
+      btn.innerText = "Generar Ficha Oficial";
+      btn.disabled = false;
     }
+  }
+
+  function renderRealCronologyChart(historyArray) {
+    const mesesNombres = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+    const mesActual = mesesNombres[new Date().getMonth()];
+    const labels = historyArray.map(item => (item.month === "Actual" || !item.month) ? mesActual : item.month);
+    const dataM = historyArray.map(item => item.mental);
+    const dataE = historyArray.map(item => item.estruc);
+    const dataI = historyArray.map(item => item.ifmi);
+
+    if (chartMentalInst) chartMentalInst.destroy();
+    if (chartEstrucInst) chartEstrucInst.destroy();
+    if (chartIfmiInst) chartIfmiInst.destroy();
+
+    const commonOptions = { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 100 } } };
+
+    chartMentalInst = new Chart(document.getElementById('chartMental').getContext('2d'), {
+      type: 'line',
+      data: { labels, datasets: [{ label: '% Mental', data: dataM, borderColor: '#244777', backgroundColor: 'rgba(36, 71, 119, 0.1)', borderWidth: 2, fill: true, tension: 0.2, spanGaps: false }] },
+      options: commonOptions
+    });
+    chartEstrucInst = new Chart(document.getElementById('chartEstruc').getContext('2d'), {
+      type: 'line',
+      data: { labels, datasets: [{ label: '% Estructural', data: dataE, borderColor: '#3E5F90', backgroundColor: 'rgba(62, 95, 144, 0.1)', borderWidth: 2, fill: true, tension: 0.2, spanGaps: false }] },
+      options: commonOptions
+    });
+    chartIfmiInst = new Chart(document.getElementById('chartIfmi').getContext('2d'), {
+      type: 'line',
+      data: { labels, datasets: [{ label: 'Promedio IFMI (%)', data: dataI, borderColor: '#2e7d32', backgroundColor: 'rgba(46, 125, 50, 0.1)', borderWidth: 2, fill: true, tension: 0.2, spanGaps: false }] },
+      options: commonOptions
+    });
+  }
 </script>
-
 </body>
 </html>
