@@ -709,6 +709,11 @@
       type: 'line', data: { labels, datasets: [{ label: 'Promedio IFMI (%)', data: dataI, borderColor: '#2e7d32', backgroundColor: 'rgba(46, 125, 50, 0.1)', borderWidth: 2, fill: true, tension: 0.2, spanGaps: false }] }, options: commonOptions
     });
   }
+  function volverAlEspacio() {
+  const base = "https://entulimite.github.io/espacioatleta/espacioatleta.html";
+  const id = (currentAthlete && currentAthlete.id) ? currentAthlete.id : "";
+  window.location.href = id ? `${base}?atleta=${encodeURIComponent(id)}` : base;
+}
 </script>
 </body>
 </html>
