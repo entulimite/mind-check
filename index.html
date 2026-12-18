@@ -46,9 +46,7 @@
       margin-top: 12px; transition: background 0.2s;
     }
     .btn:hover { background-color: var(--secondary); }
-    .btn-ghost {
-      background: #eef3fa; color: var(--primary); border: 1px solid var(--border);
-    }
+    .btn-ghost { background: #eef3fa; color: var(--primary); border: 1px solid var(--border); }
     .btn-ghost:hover { background: #e1ebf7; }
     .btn-print { background-color: #2e7d32; }
     .btn-print:hover { background-color: #1b5e20; }
@@ -57,18 +55,13 @@
     .alert-error { background: #ffebee; color: #c62828; }
     .alert-success { background: #e8f5e9; color: #2e7d32; }
 
-    /* Flujo en Tarjetas (Punto 2) */
     .card-progress-wrap { margin-bottom: 16px; }
     .card-progress-meta {
       display: flex; justify-content: space-between; align-items: center;
       font-size: 0.82rem; font-weight: 700; color: var(--primary); margin-bottom: 6px;
     }
-    .card-progress-track {
-      height: 8px; background: #e4eaf3; border-radius: 999px; overflow: hidden;
-    }
-    .card-progress-fill {
-      height: 100%; width: 0%; background: var(--primary); transition: width 0.25s ease;
-    }
+    .card-progress-track { height: 8px; background: #e4eaf3; border-radius: 999px; overflow: hidden; }
+    .card-progress-fill { height: 100%; width: 0%; background: var(--primary); transition: width 0.25s ease; }
     .eval-card {
       background: #f8fafe; border: 1px solid var(--border); border-top: 4px solid var(--primary);
       border-radius: 12px; padding: 24px 20px; margin-bottom: 14px;
@@ -77,13 +70,8 @@
       font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
       letter-spacing: 0.04em; color: var(--secondary); margin: 0 0 8px;
     }
-    .eval-question {
-      font-size: 1.15rem; font-weight: 700; color: var(--text);
-      margin: 0 0 18px; line-height: 1.4;
-    }
-    .freq-grid {
-      display: grid; grid-template-columns: 1fr; gap: 10px;
-    }
+    .eval-question { font-size: 1.15rem; font-weight: 700; color: var(--text); margin: 0 0 18px; line-height: 1.4; }
+    .freq-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
     .opt-btn {
       display: flex; align-items: center; justify-content: space-between;
       padding: 13px 16px; border-radius: 10px; border: 1px solid var(--border);
@@ -92,12 +80,8 @@
     }
     .opt-btn:hover { border-color: var(--primary); background: #eef4fc; }
     .opt-btn.selected { border-color: var(--primary); background: var(--primary); color: #fff; }
-    .opt-num {
-      font-size: 0.8rem; font-weight: 700; opacity: 0.75;
-    }
-    .num-grid {
-      display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px;
-    }
+    .opt-num { font-size: 0.8rem; font-weight: 700; opacity: 0.75; }
+    .num-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
     .num-btn {
       padding: 14px 6px; border-radius: 10px; border: 1px solid var(--border);
       background: #fff; color: var(--primary); font-size: 1rem; font-weight: 700;
@@ -105,17 +89,13 @@
     }
     .num-btn:hover { border-color: var(--primary); background: #eef4fc; }
     .num-btn.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .card-nav {
-      display: flex; gap: 10px; margin-top: 16px;
-    }
+    .card-nav { display: flex; gap: 10px; margin-top: 16px; }
     .card-nav .btn { margin-top: 0; }
 
-    /* Semáforo */
     .semaforo-verde { background-color: #f1f8f2 !important; color: #2e7d32; }
     .semaforo-amarillo { background-color: #fffde7 !important; color: #f57f17; }
     .semaforo-rojo { background-color: #ffebee !important; color: #c62828; }
 
-    /* Estilos Oficiales Reporte @EnTuLímite */
     .ficha-header {
       display: flex; justify-content: space-between; align-items: flex-start;
       border-bottom: 3px solid var(--primary); padding-bottom: 15px; margin-bottom: 20px;
@@ -167,8 +147,13 @@
 
 <div class="container">
 
-  <!-- PASO 1: VALIDACIÓN DE ID -->
-  <div id="step-auth" class="no-print">
+  <!-- PANTALLA DE CARGA SILENCIOSA (si ya viene identificado) -->
+  <div id="step-loading" class="no-print" style="text-align:center; padding: 36px 12px;">
+    <div class="alert alert-success" style="font-weight:700;">Preparando tu evaluación Mind-Check...</div>
+  </div>
+
+  <!-- PASO 1: RESPALDO DE IDENTIFICACIÓN (solo si no hay sesión) -->
+  <div id="step-auth" class="hidden no-print">
     <div class="ficha-header">
       <div class="ficha-logo">
         <h1>@EnTuLímite</h1>
@@ -181,7 +166,7 @@
         <label for="id_atleta">Ingresa tu Correo Electrónico Registrado:</label>
         <input type="text" id="id_atleta" placeholder="Ej. correo@dominio.com">
       </div>
-      <button type="button" class="btn" onclick="validarAtleta()">Validar Acceso</button>
+      <button type="button" class="btn" onclick="validarAtleta()">Continuar a Evaluación</button>
       <div id="auth-msg" style="margin-top: 10px;"></div>
     </div>
   </div>
@@ -196,7 +181,6 @@
     </div>
     <div id="athlete-info" class="alert alert-success" style="font-weight: bold;"></div>
 
-    <!-- Vista Tarjeta Única -->
     <div id="cards-stage">
       <div class="card-progress-wrap">
         <div class="card-progress-meta">
@@ -219,7 +203,6 @@
       </div>
     </div>
 
-    <!-- Vista Final: Micro-objetivo y Firma -->
     <div id="final-stage" class="hidden">
       <div class="ficha-section-title">3. Compromiso y Validación</div>
       <div class="form-group">
@@ -352,7 +335,7 @@
   const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwDBbCX70eZ3Uk2pF_lP-JBeNuhLIn-LPElukI8VXEcuGe2tDS42NlBvc4m5mCzOSB2/exec";
 
   let currentAthlete = {};
-  let tipoEvaluacionGlobal = "Inicial";
+  let tipoEvaluacionGlobal = "Evaluación Inicial";
   let modoFirmaActual = "draw";
   let chartMentalInst = null, chartEstrucInst = null, chartIfmiInst = null;
 
@@ -389,9 +372,74 @@
     "14. Salud física al 100% (sin lesión ni dolor residual o crónico)"
   ];
 
-  const TOTAL_PASOS = preguntasMentales.length + factoresEstructurales.length; // 19
+  const TOTAL_PASOS = preguntasMentales.length + factoresEstructurales.length;
   let pasoActual = 0;
-  const respuestas = {}; // Guarda valores ya en escala 0-10
+  const respuestas = {};
+
+  function obtenerIdentidadInicial() {
+    const params = new URLSearchParams(window.location.search);
+    let sesion = {};
+    try { sesion = JSON.parse(sessionStorage.getItem("atleta_mindcheck") || "{}"); } catch (_) {}
+    const id = (params.get("atleta") || sesion.id || sesion.correo || sesion.email || "").trim();
+    return { id, sesion };
+  }
+
+  function entrarDirectoATarjetas(data, fallbackId) {
+    currentAthlete = {
+      id: fallbackId,
+      nombre: data.nombre || fallbackId,
+      equipo: data.equipo || "General",
+      isInitial: data.isInitial !== false
+    };
+    tipoEvaluacionGlobal = currentAthlete.isInitial ? "Evaluación Inicial" : "Evaluación de Seguimiento";
+    document.getElementById("form-tipo-eval").innerText = `${tipoEvaluacionGlobal} | Mind-Check`;
+    document.getElementById("step-loading").classList.add("hidden");
+    document.getElementById("step-auth").classList.add("hidden");
+    document.getElementById("eval-form").classList.remove("hidden");
+    document.getElementById("athlete-info").innerText = `Atleta: ${currentAthlete.nombre} | Equipo: ${currentAthlete.equipo} (${tipoEvaluacionGlobal})`;
+    pasoActual = 0;
+    renderTarjeta();
+  }
+
+  function mostrarAuthConId(id, mensajeError = "") {
+    document.getElementById("step-loading").classList.add("hidden");
+    document.getElementById("step-auth").classList.remove("hidden");
+    if (id) document.getElementById("id_atleta").value = id;
+    if (mensajeError) {
+      document.getElementById("auth-msg").innerHTML = `<div class="alert alert-error">${mensajeError}</div>`;
+    }
+  }
+
+  window.addEventListener("DOMContentLoaded", async () => {
+    const { id, sesion } = obtenerIdentidadInicial();
+    if (!id) {
+      mostrarAuthConId("");
+      return;
+    }
+
+    // Entrada inmediata con sesión local si existe; valida en segundo plano sin frenar
+    if (sesion.nombre || sesion.equipo) {
+      entrarDirectoATarjetas({
+        nombre: sesion.nombre || id,
+        equipo: sesion.equipo || sesion.deporte || "General",
+        isInitial: sesion.isInitial !== false
+      }, id);
+    }
+
+    try {
+      const response = await fetch(`${WEB_APP_URL}?action=check_athlete&id=${encodeURIComponent(id)}`);
+      const data = await response.json();
+      if (data && data.exists) {
+        entrarDirectoATarjetas(data, id);
+      } else if (!sesion.nombre && !sesion.equipo) {
+        mostrarAuthConId(id, "No encontramos tu correo en la base. Confírmalo para continuar.");
+      }
+    } catch (_) {
+      if (!sesion.nombre && !sesion.equipo) {
+        mostrarAuthConId(id, "No se pudo verificar automáticamente. Confirma tu correo.");
+      }
+    }
+  });
 
   function renderTarjeta() {
     const enMental = pasoActual < preguntasMentales.length;
@@ -421,10 +469,7 @@
         btn.type = "button";
         btn.className = "opt-btn" + (respuestas[item.id] === mapped10 ? " selected" : "");
         btn.innerHTML = `<span>${label}</span><span class="opt-num">${v}/5</span>`;
-        btn.onclick = () => {
-          respuestas[item.id] = mapped10;
-          avanzarTarjeta();
-        };
+        btn.onclick = () => { respuestas[item.id] = mapped10; avanzarTarjeta(); };
         options.appendChild(btn);
       });
     } else {
@@ -440,10 +485,7 @@
         btn.type = "button";
         btn.className = "num-btn" + (respuestas[key] === val ? " selected" : "");
         btn.textContent = val;
-        btn.onclick = () => {
-          respuestas[key] = val;
-          avanzarTarjeta();
-        };
+        btn.onclick = () => { respuestas[key] = val; avanzarTarjeta(); };
         options.appendChild(btn);
       }
     }
@@ -459,14 +501,7 @@
       setTimeout(resizeCanvas, 50);
     }
   }
-
-  function retrocederTarjeta() {
-    if (pasoActual > 0) {
-      pasoActual--;
-      renderTarjeta();
-    }
-  }
-
+  function retrocederTarjeta() { if (pasoActual > 0) { pasoActual--; renderTarjeta(); } }
   function volverAUltimaTarjeta() {
     document.getElementById("final-stage").classList.add("hidden");
     document.getElementById("cards-stage").classList.remove("hidden");
@@ -474,7 +509,6 @@
     renderTarjeta();
   }
 
-  // Firma
   function cambiarModoFirma(modo) {
     modoFirmaActual = modo;
     if (modo === 'draw') {
@@ -494,15 +528,10 @@
   const canvas = document.getElementById("sig-canvas");
   const ctx = canvas.getContext("2d");
   let painting = false;
-
   function resizeCanvas() {
-    if (canvas && canvas.offsetWidth > 0) {
-      canvas.width = canvas.offsetWidth;
-      canvas.height = canvas.offsetHeight;
-    }
+    if (canvas && canvas.offsetWidth > 0) { canvas.width = canvas.offsetWidth; canvas.height = canvas.offsetHeight; }
   }
   window.addEventListener("load", resizeCanvas);
-
   function startPosition(e) { painting = true; draw(e); }
   function endPosition() { painting = false; ctx.beginPath(); }
   function draw(e) {
@@ -522,7 +551,6 @@
     canvas.addEventListener("touchmove", draw);
   }
   function limpiarFirma() { ctx.clearRect(0, 0, canvas.width, canvas.height); }
-
   function obtenerClaseSemaforo(valor) {
     let v = parseFloat(valor);
     if (v >= 8) return 'semaforo-verde';
@@ -530,38 +558,16 @@
     return 'semaforo-rojo';
   }
 
-  // Auto-llenar correo si viene desde Espacio del Atleta (?atleta=...)
-  window.addEventListener("DOMContentLoaded", () => {
-    const params = new URLSearchParams(window.location.search);
-    const idUrl = (params.get("atleta") || "").trim();
-    if (idUrl) {
-      document.getElementById("id_atleta").value = idUrl;
-    }
-  });
-
   async function validarAtleta() {
     let id = document.getElementById("id_atleta").value.trim();
     let msgDiv = document.getElementById("auth-msg");
-    if (!id) {
-      msgDiv.innerHTML = `<div class="alert alert-error">Por favor ingresa un correo electrónico válido.</div>`;
-      return;
-    }
+    if (!id) { msgDiv.innerHTML = `<div class="alert alert-error">Por favor ingresa un correo electrónico válido.</div>`; return; }
     msgDiv.innerHTML = "Verificando acceso...";
     try {
       let response = await fetch(`${WEB_APP_URL}?action=check_athlete&id=${encodeURIComponent(id)}`);
       let data = await response.json();
-      if (data.exists) {
-        currentAthlete = { id: id, nombre: data.nombre, equipo: data.equipo, isInitial: data.isInitial };
-        tipoEvaluacionGlobal = data.isInitial ? "Evaluación Inicial" : "Evaluación de Seguimiento";
-        document.getElementById("form-tipo-eval").innerText = `${tipoEvaluacionGlobal} | Mind-Check`;
-        document.getElementById("step-auth").classList.add("hidden");
-        document.getElementById("eval-form").classList.remove("hidden");
-        document.getElementById("athlete-info").innerText = `Atleta: ${data.nombre} | Equipo: ${data.equipo} (${tipoEvaluacionGlobal})`;
-        pasoActual = 0;
-        renderTarjeta();
-      } else {
-        msgDiv.innerHTML = `<div class="alert alert-error">Correo no encontrado o inactivo en la base de datos.</div>`;
-      }
+      if (data.exists) entrarDirectoATarjetas(data, id);
+      else msgDiv.innerHTML = `<div class="alert alert-error">Correo no encontrado o inactivo en la base de datos.</div>`;
     } catch (e) {
       msgDiv.innerHTML = `<div class="alert alert-error">Error de conexión con el servidor. Intenta de nuevo.</div>`;
     }
@@ -588,11 +594,8 @@
       id_atleta: currentAthlete.id,
       deporte_equipo: currentAthlete.equipo,
       cadencia: tipoEvaluacionGlobal,
-      p1: respuestas.p1 ?? 0,
-      p2: respuestas.p2 ?? 0,
-      p3: respuestas.p3 ?? 0,
-      p4: respuestas.p4 ?? 0,
-      p5: respuestas.p5 ?? 0,
+      p1: respuestas.p1 ?? 0, p2: respuestas.p2 ?? 0, p3: respuestas.p3 ?? 0,
+      p4: respuestas.p4 ?? 0, p5: respuestas.p5 ?? 0,
       micro_objetivo: document.getElementById("micro_objetivo").value,
       firma_url: firmaFinal
     };
@@ -608,7 +611,6 @@
     try {
       let response = await fetch(WEB_APP_URL, { method: "POST", body: JSON.stringify(payload) });
       let result = await response.json();
-
       if (result.status === "success") {
         document.getElementById("eval-form").classList.add("hidden");
         document.getElementById("report-view").classList.remove("hidden");
@@ -697,21 +699,14 @@
     if (chartIfmiInst) chartIfmiInst.destroy();
 
     const commonOptions = { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 100 } } };
-
     chartMentalInst = new Chart(document.getElementById('chartMental').getContext('2d'), {
-      type: 'line',
-      data: { labels, datasets: [{ label: '% Mental', data: dataM, borderColor: '#244777', backgroundColor: 'rgba(36, 71, 119, 0.1)', borderWidth: 2, fill: true, tension: 0.2, spanGaps: false }] },
-      options: commonOptions
+      type: 'line', data: { labels, datasets: [{ label: '% Mental', data: dataM, borderColor: '#244777', backgroundColor: 'rgba(36, 71, 119, 0.1)', borderWidth: 2, fill: true, tension: 0.2, spanGaps: false }] }, options: commonOptions
     });
     chartEstrucInst = new Chart(document.getElementById('chartEstruc').getContext('2d'), {
-      type: 'line',
-      data: { labels, datasets: [{ label: '% Estructural', data: dataE, borderColor: '#3E5F90', backgroundColor: 'rgba(62, 95, 144, 0.1)', borderWidth: 2, fill: true, tension: 0.2, spanGaps: false }] },
-      options: commonOptions
+      type: 'line', data: { labels, datasets: [{ label: '% Estructural', data: dataE, borderColor: '#3E5F90', backgroundColor: 'rgba(62, 95, 144, 0.1)', borderWidth: 2, fill: true, tension: 0.2, spanGaps: false }] }, options: commonOptions
     });
     chartIfmiInst = new Chart(document.getElementById('chartIfmi').getContext('2d'), {
-      type: 'line',
-      data: { labels, datasets: [{ label: 'Promedio IFMI (%)', data: dataI, borderColor: '#2e7d32', backgroundColor: 'rgba(46, 125, 50, 0.1)', borderWidth: 2, fill: true, tension: 0.2, spanGaps: false }] },
-      options: commonOptions
+      type: 'line', data: { labels, datasets: [{ label: 'Promedio IFMI (%)', data: dataI, borderColor: '#2e7d32', backgroundColor: 'rgba(46, 125, 50, 0.1)', borderWidth: 2, fill: true, tension: 0.2, spanGaps: false }] }, options: commonOptions
     });
   }
 </script>
