@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>@EnTuLímite Mind-Check | Radiografía Mental Oficial</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <style>
     :root {
       --primary: #244777;
@@ -147,12 +148,10 @@
 
 <div class="container">
 
-  <!-- PANTALLA DE CARGA SILENCIOSA (si ya viene identificado) -->
   <div id="step-loading" class="no-print" style="text-align:center; padding: 36px 12px;">
     <div class="alert alert-success" style="font-weight:700;">Preparando tu evaluación Mind-Check...</div>
   </div>
 
-  <!-- PASO 1: RESPALDO DE IDENTIFICACIÓN (solo si no hay sesión) -->
   <div id="step-auth" class="hidden no-print">
     <div class="ficha-header">
       <div class="ficha-logo">
@@ -171,7 +170,6 @@
     </div>
   </div>
 
-  <!-- PASO 2: CAPTURA EN TARJETAS (5 + 14) + FIRMA -->
   <form id="eval-form" class="hidden no-print" onsubmit="enviarEvaluacion(event)">
     <div class="ficha-header">
       <div class="ficha-logo">
@@ -232,7 +230,6 @@
     </div>
   </form>
 
-  <!-- PASO 3: FICHA DE REPORTE OFICIAL -->
   <div id="report-view" class="hidden">
     <div class="ficha-header">
       <div class="ficha-logo">
@@ -264,7 +261,7 @@
       <tr><th>Factor Estructural / Puntuación</th><th style="width: 15%; text-align:center;">Pts (0-10)</th></tr>
     </table>
 
-    <div class="ficha-section-title">3. Índice de Fortaleza Mental Integrado (IFMI) & Matriz de Diagnóstico</div>
+    <div class="ficha-section-title">3. Índice de Fortaleza Mental Integrado (IFMI) &amp; Matriz de Diagnóstico</div>
     <div class="ficha-grid-3">
       <div class="ficha-card">
         <div class="ficha-card-label">1. Dominio Mental (/50 pts)</div>
@@ -281,7 +278,7 @@
     </div>
 
     <div class="zona-box">
-      <div style="font-size: 0.78rem; font-weight: bold; color: #555; text-transform: uppercase;">Zona Asignada & Diagnóstico del Atleta:</div>
+      <div style="font-size: 0.78rem; font-weight: bold; color: #555; text-transform: uppercase;">Zona Asignada &amp; Diagnóstico del Atleta:</div>
       <div id="rep-zona-titulo" style="font-size: 1.1rem; font-weight: bold; color: var(--primary); margin: 4px 0;">--</div>
       <p id="rep-zona-desc" style="font-size: 0.88rem; margin: 0; line-height: 1.4; color: #333;">--</p>
     </div>
@@ -332,7 +329,7 @@
 </div>
 
 <script>
-  const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwDBbCX70eZ3Uk2pF_lP-JBeNuhLIn-LPElukI8VXEcuGe2tDS42NlBvc4m5mCzOSB2/exec";
+  const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwQ7XxNVVB3YebU8uBv0QWj8tP5a52q0ZPkkbKu2-BwLzdNd51mhpWgio2cptnbMEJs/exec";
 
   let currentAthlete = {};
   let tipoEvaluacionGlobal = "Evaluación Inicial";
@@ -417,7 +414,6 @@
       return;
     }
 
-    // Entrada inmediata con sesión local si existe; valida en segundo plano sin frenar
     if (sesion.nombre || sesion.equipo) {
       entrarDirectoATarjetas({
         nombre: sesion.nombre || id,
@@ -674,6 +670,36 @@
           historialFinal = [{ month: mesesNombres[new Date().getMonth()], mental: mentalPorc, estruc: estrucPorc, ifmi: ifmi }];
         }
         renderRealCronologyChart(historialFinal);
+
+        // Respaldo automático del PDF real en Drive ("Reportes respaldo")
+        setTimeout(async () => {
+          try {
+            const reporteEl = document.getElementById("report-view");
+            const nombreLimpio = (currentAthlete.nombre || "Atleta").replace(/[^a-zA-Z0-9ÁÉÍÓÚáéíóúÑñ _-]/g, "").trim().replace(/\s+/g, "_");
+            const opt = {
+              margin: 6,
+              filename: `MindCheck_${nombreLimpio}.pdf`,
+              image: { type: "jpeg", quality: 0.95 },
+              html2canvas: { scale: 2, useCORS: true },
+              jsPDF: { unit: "mm", format: "letter", orientation: "portrait" }
+            };
+            const pdfDataUri = await html2pdf().set(opt).from(reporteEl).outputPdf("datauristring");
+            const pdfBase64 = pdfDataUri.split(",")[1];
+
+            await fetch(WEB_APP_URL, {
+              method: "POST",
+              body: JSON.stringify({
+                accion: "guardar_pdf",
+                id_atleta: currentAthlete.id,
+                row_number_eh: result.rowNumberEH || -1,
+                nombre_archivo: opt.filename,
+                pdf_base64: pdfBase64
+              })
+            });
+          } catch (pdfErr) {
+            console.error("No se pudo respaldar el PDF en Drive:", pdfErr);
+          }
+        }, 800);
       } else {
         alert("Error al guardar: " + result.message);
         btn.innerText = "Generar Ficha Oficial";
@@ -709,11 +735,12 @@
       type: 'line', data: { labels, datasets: [{ label: 'Promedio IFMI (%)', data: dataI, borderColor: '#2e7d32', backgroundColor: 'rgba(46, 125, 50, 0.1)', borderWidth: 2, fill: true, tension: 0.2, spanGaps: false }] }, options: commonOptions
     });
   }
+
   function volverAlEspacio() {
-  const base = "https://entulimite.github.io/espacioatleta/espacioatleta.html";
-  const id = (currentAthlete && currentAthlete.id) ? currentAthlete.id : "";
-  window.location.href = id ? `${base}?atleta=${encodeURIComponent(id)}` : base;
-}
+    const base = "https://entulimite.github.io/espacioatleta/espacioatleta.html";
+    const id = (currentAthlete && currentAthlete.id) ? currentAthlete.id : "";
+    window.location.href = id ? `${base}?atleta=${encodeURIComponent(id)}` : base;
+  }
 </script>
 </body>
 </html>
