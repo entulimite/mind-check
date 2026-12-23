@@ -671,6 +671,109 @@
         }
         renderRealCronologyChart(historialFinal);
 
+    // Respaldo automático del PDF real en Drive ("Reportes respaldo")
+        setTimeout(async () => {
+          const reporteEl = document.getElementById("report-view");
+          const accionesEl = reporteEl ? reporteEl.querySelector(".no-print") : null;
+          if (!reporteEl) return;
+
+          // Guardar estilos originales para restaurarlos después
+          const prevScrollY = window.scrollY;
+          const prevWidth = reporteEl.style.width;
+          const prevMaxWidth = reporteEl.style.maxWidth;
+          const prevPadding = reporteEl.style.padding;
+          const prevBg = reporteEl.style.background;
+
+          try {
+            if (accionesEl) accionesEl.classList.add("hidden");
+
+            // 1. Llevar el scroll arriba para evitar la hoja "recorrida"
+            window.scrollTo(0, 0);
+
+            // 2. Forzar temporalmente ancho de hoja Carta (escritorio) aunque sea móvil
+            reporteEl.style.width = "760px";
+            reporteEl.style.maxWidth = "760px";
+            reporteEl.style.padding = "16px";
+            reporteEl.style.background = "#ffffff";
+
+            // Esperar un instante para que Chart.js y el DOM se reacomoden al ancho fijo
+            await new Promise(r => setTimeout(r, 300));
+
+            const nombreLimpio = (currentAthlete.nombre || "Atleta")
+              .replace(/[^a-zA-Z0-9ÁÉÍÓÚáéíóúÑñ _-]/g, "")
+              .trim()
+              .replace(/\s+/g, "_");
+
+            const opt = {
+              margin: [6, 6, 6, 6],
+              filename: `MindCheck_${nombreLimpio}.pdf`,
+              image: { type: "jpeg", quality: 0.92 },
+              html2canvas: {
+                scale: 2,
+                useCORS: true,
+                scrollX: 0,
+                scrollY: 0,
+                windowWidth: 800,
+                width: 760
+              },
+              jsPDF: {
+                unit: "mm",
+                format: "letter",
+                orientation: "portrait"
+              },
+              pagebreak: { mode: ["css", "legacy"] }
+            };
+
+            const pdfDataUri = await html2pdf().set(opt).from(reporteEl).outputPdf("datauristring");
+            const pdfBase64 = pdfDataUri && pdfDataUri.includes(",") ? pdfDataUri.split(",")[1] : "";
+            if (!pdfBase64) return;
+
+            await fetch(WEB_APP_URL, {
+              method: "POST",
+              body: JSON.stringify({
+                accion: "guardar_pdf",
+                id_atleta: currentAthlete.id,
+                row_number_eh: result.rowNumberEH || -1,
+                nombre_archivo: opt.filename,
+                pdf_base64: pdfBase64
+              })
+            });
+          } catch (pdfErr) {
+            console.error("No se pudo respaldar el PDF en Drive:", pdfErr);
+          } finally {
+            // Restaurar la vista móvil original del usuario
+            reporteEl.style.width = prevWidth;
+            reporteEl.style.maxWidth = prevMaxWidth;
+            reporteEl.style.padding = prevPadding;
+            reporteEl.style.background = prevBg;
+            if (accionesEl) accionesEl.classList.remove("hidden");
+            window.scrollTo(0, prevScrollY);
+          }
+        }, 1200);
+
+  function renderRealCronologyChart(historyArray) {
+    const mesesNombres = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+    const mesActual = mesesNombres[new Date().getMonth()];
+    const labels = historyArray.map(item => (item.month === "Actual" || !item.month) ? mesActual : item.month);
+    const dataM = historyArray.map(item => item.mental);
+    const dataE = historyArray.map(item => item.estruc);
+    const dataI = historyArray.map(item => item.ifmi);
+
+    if (chartMentalInst) chartMentalInst.destroy();
+    if (chartEstrucInst) chartEstrucInst.destroy();
+    if (chartIfmiInst) chartIfmiInst.destroy();
+
+    const commonOptions = { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 100 } } };
+    chartMentalInst = new Chart(document.getElementById('chartMental').getContext('2d'), {
+      type: 'line', data: { labels, datasets: [{ label: '% Mental', data: dataM, borderColor: '#244777', backgroundColor: 'rgba(36, 71, 119, 0.1)', borderWidth: 2, fill: true, tension: 0.2, spanGaps: false }] }, options: commonOptions
+    });
+    chartEstrucInst = new Chart(document.getElementById('chartEstruc').getContext('2d'), {
+      type: 'line', data: { labels, datasets: [{ label: '% Estructural', data: dataE, borderColor: '#3E5F90', backgroundColor: 'rgba(62, 95, 144, 0.1)', borderWidth: 2, fill: true, tension: 0.2, spanGaps: false }] }, options: commonOptions
+    });
+    chartIfmiInst = new Chart(document.getElementById('chartIfmi').getContext('2d'), {
+      type: 'line', data: { labels, datasets: [{ label: 'Promedio IFMI (%)', data: dataI, borderColor: '#2e7d32', backgroundColor: 'rgba(46, 125, 50, 0.1)', borderWidth: 2, fill: true, tension: 0.2, spanGaps: false }] }, options: commonOptions
+    });
+  }
      // Respaldo automático del PDF real en Drive ("Reportes respaldo")
         setTimeout(async () => {
           const reporteEl = document.getElementById("report-view");
