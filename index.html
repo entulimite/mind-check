@@ -671,11 +671,18 @@
         }
         renderRealCronologyChart(historialFinal);
 
-        // Respaldo automático del PDF real en Drive ("Reportes respaldo")
+     // Respaldo automático del PDF real en Drive ("Reportes respaldo")
         setTimeout(async () => {
+          const reporteEl = document.getElementById("report-view");
+          const accionesEl = reporteEl ? reporteEl.querySelector(".no-print") : null;
           try {
-            const reporteEl = document.getElementById("report-view");
-            const nombreLimpio = (currentAthlete.nombre || "Atleta").replace(/[^a-zA-Z0-9ÁÉÍÓÚáéíóúÑñ _-]/g, "").trim().replace(/\s+/g, "_");
+            if (!reporteEl) return;
+            if (accionesEl) accionesEl.classList.add("hidden");
+
+            const nombreLimpio = (currentAthlete.nombre || "Atleta")
+              .replace(/[^a-zA-Z0-9ÁÉÍÓÚáéíóúÑñ _-]/g, "")
+              .trim()
+              .replace(/\s+/g, "_");
             const opt = {
               margin: 6,
               filename: `MindCheck_${nombreLimpio}.pdf`,
@@ -684,7 +691,8 @@
               jsPDF: { unit: "mm", format: "letter", orientation: "portrait" }
             };
             const pdfDataUri = await html2pdf().set(opt).from(reporteEl).outputPdf("datauristring");
-            const pdfBase64 = pdfDataUri.split(",")[1];
+            const pdfBase64 = pdfDataUri && pdfDataUri.includes(",") ? pdfDataUri.split(",")[1] : "";
+            if (!pdfBase64) return;
 
             await fetch(WEB_APP_URL, {
               method: "POST",
@@ -698,8 +706,10 @@
             });
           } catch (pdfErr) {
             console.error("No se pudo respaldar el PDF en Drive:", pdfErr);
+          } finally {
+            if (accionesEl) accionesEl.classList.remove("hidden");
           }
-        }, 800);
+        }, 1200);
       } else {
         alert("Error al guardar: " + result.message);
         btn.innerText = "Generar Ficha Oficial";
