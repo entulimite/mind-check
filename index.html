@@ -724,12 +724,37 @@
               pagebreak: { mode: ["css", "legacy"] }
             };
 
-            const pdfDataUri = await html2pdf().set(opt).from(reporteEl).outputPdf("datauristring");
-            const pdfBase64 = pdfDataUri && pdfDataUri.includes(",") ? pdfDataUri.split(",")[1] : "";
-            if (!pdfBase64) return;
+            const worker = html2pdf().set(opt).from(reporteEl);
+            const pdfBlob = await worker.outputPdf("blob");
+
+            // Descarga local (si ya lo tenías antes, deja solo este bloque)
+            const blobUrl = URL.createObjectURL(pdfBlob);
+            const link = document.createElement("a");
+            link.href = blobUrl;
+            link.download = opt.filename;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
+
+            // Convertir el MISMO blob a base64 para mandarlo a Drive
+            const pdfBase64 = await new Promise((resolve, reject) => {
+              const reader = new FileReader();
+              reader.onloadend = () => {
+                const res = String(reader.result || "");
+                resolve(res.includes(",") ? res.split(",")[1] : "");
+              };
+              reader.onerror = reject;
+              reader.readAsDataURL(pdfBlob);
+            });
+
+            if (!pdfBase64 || pdfBase64.length < 1000) {
+              throw new Error("PDF base64 incompleto o vacío");
+            }
 
             await fetch(WEB_APP_URL, {
               method: "POST",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
               body: JSON.stringify({
                 accion: "guardar_pdf",
                 id_atleta: currentAthlete.id,
@@ -748,19 +773,11 @@
             reporteEl.style.background = prevBg;
             if (accionesEl) accionesEl.classList.remove("hidden");
             window.scrollTo(0, prevScrollY);
+            if (typeof btn !== "undefined" && btn) {
+              btn.innerText = "Generar Ficha Oficial";
+              btn.disabled = false;
+            }
           }
-        }, 1200);
-      } else {
-        alert("Error al guardar: " + result.message);
-        btn.innerText = "Generar Ficha Oficial";
-        btn.disabled = false;
-      }
-    } catch (err) {
-      alert("Error de red al procesar el reporte.");
-      btn.innerText = "Generar Ficha Oficial";
-      btn.disabled = false;
-    }
-  }
 
   function renderRealCronologyChart(historyArray) {
     const mesesNombres = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
