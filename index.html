@@ -393,7 +393,7 @@
     document.getElementById("step-loading").classList.add("hidden");
     document.getElementById("step-auth").classList.add("hidden");
     document.getElementById("eval-form").classList.remove("hidden");
-    document.getElementById("athlete-info").innerText = `Atleta: ${currentAthlete.nombre} | Equipo: currentAthlete.equipo({tipoEvaluacionGlobal})`;
+    document.getElementById("athlete-info").innerText = `Atleta: ${currentAthlete.nombre} | Equipo: ${currentAthlete.equipo} (${tipoEvaluacionGlobal})`;
     pasoActual = 0;
     renderTarjeta();
   }
@@ -423,7 +423,7 @@
     }
 
     try {
-      const response = await fetch(`WEBAPPURL?action=checkathlete&id={encodeURIComponent(id)}`);
+      const response = await fetch(`${WEB_APP_URL}?action=check_athlete&id=${encodeURIComponent(id)}`);
       const data = await response.json();
       if (data && data.exists) {
         entrarDirectoATarjetas(data, id);
@@ -464,7 +464,7 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "opt-btn" + (respuestas[item.id] === mapped10 ? " selected" : "");
-        btn.innerHTML = `<span>label</span><spanclass="opt-num">{v}/5</span>`;
+        btn.innerHTML = `<span>${label}</span><span class="opt-num">${v}/5</span>`;
         btn.onclick = () => { respuestas[item.id] = mapped10; avanzarTarjeta(); };
         options.appendChild(btn);
       });
@@ -560,7 +560,7 @@
     if (!id) { msgDiv.innerHTML = `<div class="alert alert-error">Por favor ingresa un correo electrónico válido.</div>`; return; }
     msgDiv.innerHTML = "Verificando acceso...";
     try {
-      let response = await fetch(`WEBAPPURL?action=checkathlete&id={encodeURIComponent(id)}`);
+      let response = await fetch(`${WEB_APP_URL}?action=check_athlete&id=${encodeURIComponent(id)}`);
       let data = await response.json();
       if (data.exists) entrarDirectoATarjetas(data, id);
       else msgDiv.innerHTML = `<div class="alert alert-error">Correo no encontrado o inactivo en la base de datos.</div>`;
@@ -617,17 +617,17 @@
         document.getElementById("rep-equipo").innerText = currentAthlete.equipo;
         document.getElementById("rep-objetivo").innerText = payload.micro_objetivo || "Sin micro-objetivo especificado.";
 
-        let tablaMentalHtml = `<tr><th>Pilar / Puntuación</th><th style="width: 15%; text-align:center;">Pts (0-10)</th></tr>`;
+        let tablaMentalHtml = `<tr><th>Pilar / Puntuación</th><th style="text-align:center;">Pts (0-10)</th></tr>`;
         preguntasMentales.forEach((p, idx) => {
           let val = valoresMentalArr[idx];
-          tablaMentalHtml += `<tr><td>p.titulo</td><tdstyle="text-align:center;font-weight:bold;"class="{obtenerClaseSemaforo(val)}">${val}</td></tr>`;
+          tablaMentalHtml += `<tr><td>${p.titulo}</td><td style="text-align:center;font-weight:bold;" class="${obtenerClaseSemaforo(val)}">${val}</td></tr>`;
         });
         document.getElementById("tabla-rep-mental").innerHTML = tablaMentalHtml;
 
-        let tablaEstrucHtml = `<tr><th>Factor Estructural / Puntuación</th><th style="width: 15%; text-align:center;">Pts (0-10)</th></tr>`;
+        let tablaEstrucHtml = `<tr><th>Factor Estructural / Puntuación</th><th style="text-align:center;">Pts (0-10)</th></tr>`;
         factoresEstructurales.forEach((nombre, idx) => {
           let val = valoresEstrucArr[idx];
-          tablaEstrucHtml += `<tr><td>nombre</td><tdstyle="text-align:center;font-weight:bold;"class="{obtenerClaseSemaforo(val)}">${val}</td></tr>`;
+          tablaEstrucHtml += `<tr><td>${nombre}</td><td style="text-align:center;font-weight:bold;" class="${obtenerClaseSemaforo(val)}">${val}</td></tr>`;
         });
         document.getElementById("tabla-rep-estruc").innerHTML = tablaEstrucHtml;
 
@@ -637,8 +637,8 @@
         let estrucPorc = ((estrucSum / 140) * 100).toFixed(1);
         let ifmi = ((parseFloat(mentalPorc) + parseFloat(estrucPorc)) / 2).toFixed(1);
 
-        document.getElementById("rep-mental-val").innerText = `mentalPorc%({mentalSum}/50)`;
-        document.getElementById("rep-estruc-val").innerText = `estrucPorc%({estrucSum}/140)`;
+        document.getElementById("rep-mental-val").innerText = `${mentalPorc}% (${mentalSum}/50)`;
+        document.getElementById("rep-estruc-val").innerText = `${estrucPorc}% (${estrucSum}/140)`;
         document.getElementById("rep-ifmi").innerText = `${ifmi}%`;
 
         let zonaTitulo = "", zonaDesc = "", zonaEstrategia = "";
@@ -671,7 +671,7 @@
         }
         renderRealCronologyChart(historialFinal);
 
-        // Respaldo automático del PDF real en Drive ("Reportes respaldo")
+    // Respaldo automático del PDF real en Drive ("Reportes respaldo")
         setTimeout(async () => {
           const reporteEl = document.getElementById("report-view");
           const accionesEl = reporteEl ? reporteEl.querySelector(".no-print") : null;
@@ -750,6 +750,69 @@
             window.scrollTo(0, prevScrollY);
           }
         }, 1200);
+
+  function renderRealCronologyChart(historyArray) {
+    const mesesNombres = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+    const mesActual = mesesNombres[new Date().getMonth()];
+    const labels = historyArray.map(item => (item.month === "Actual" || !item.month) ? mesActual : item.month);
+    const dataM = historyArray.map(item => item.mental);
+    const dataE = historyArray.map(item => item.estruc);
+    const dataI = historyArray.map(item => item.ifmi);
+
+    if (chartMentalInst) chartMentalInst.destroy();
+    if (chartEstrucInst) chartEstrucInst.destroy();
+    if (chartIfmiInst) chartIfmiInst.destroy();
+
+    const commonOptions = { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 100 } } };
+    chartMentalInst = new Chart(document.getElementById('chartMental').getContext('2d'), {
+      type: 'line', data: { labels, datasets: [{ label: '% Mental', data: dataM, borderColor: '#244777', backgroundColor: 'rgba(36, 71, 119, 0.1)', borderWidth: 2, fill: true, tension: 0.2, spanGaps: false }] }, options: commonOptions
+    });
+    chartEstrucInst = new Chart(document.getElementById('chartEstruc').getContext('2d'), {
+      type: 'line', data: { labels, datasets: [{ label: '% Estructural', data: dataE, borderColor: '#3E5F90', backgroundColor: 'rgba(62, 95, 144, 0.1)', borderWidth: 2, fill: true, tension: 0.2, spanGaps: false }] }, options: commonOptions
+    });
+    chartIfmiInst = new Chart(document.getElementById('chartIfmi').getContext('2d'), {
+      type: 'line', data: { labels, datasets: [{ label: 'Promedio IFMI (%)', data: dataI, borderColor: '#2e7d32', backgroundColor: 'rgba(46, 125, 50, 0.1)', borderWidth: 2, fill: true, tension: 0.2, spanGaps: false }] }, options: commonOptions
+    });
+  }
+     // Respaldo automático del PDF real en Drive ("Reportes respaldo")
+        setTimeout(async () => {
+          const reporteEl = document.getElementById("report-view");
+          const accionesEl = reporteEl ? reporteEl.querySelector(".no-print") : null;
+          try {
+            if (!reporteEl) return;
+            if (accionesEl) accionesEl.classList.add("hidden");
+
+            const nombreLimpio = (currentAthlete.nombre || "Atleta")
+              .replace(/[^a-zA-Z0-9ÁÉÍÓÚáéíóúÑñ _-]/g, "")
+              .trim()
+              .replace(/\s+/g, "_");
+            const opt = {
+              margin: 6,
+              filename: `MindCheck_${nombreLimpio}.pdf`,
+              image: { type: "jpeg", quality: 0.95 },
+              html2canvas: { scale: 2, useCORS: true },
+              jsPDF: { unit: "mm", format: "letter", orientation: "portrait" }
+            };
+            const pdfDataUri = await html2pdf().set(opt).from(reporteEl).outputPdf("datauristring");
+            const pdfBase64 = pdfDataUri && pdfDataUri.includes(",") ? pdfDataUri.split(",")[1] : "";
+            if (!pdfBase64) return;
+
+            await fetch(WEB_APP_URL, {
+              method: "POST",
+              body: JSON.stringify({
+                accion: "guardar_pdf",
+                id_atleta: currentAthlete.id,
+                row_number_eh: result.rowNumberEH || -1,
+                nombre_archivo: opt.filename,
+                pdf_base64: pdfBase64
+              })
+            });
+          } catch (pdfErr) {
+            console.error("No se pudo respaldar el PDF en Drive:", pdfErr);
+          } finally {
+            if (accionesEl) accionesEl.classList.remove("hidden");
+          }
+        }, 1200);
       } else {
         alert("Error al guardar: " + result.message);
         btn.innerText = "Generar Ficha Oficial";
@@ -789,9 +852,8 @@
   function volverAlEspacio() {
     const base = "https://entulimite.github.io/espacioatleta/espacioatleta.html";
     const id = (currentAthlete && currentAthlete.id) ? currentAthlete.id : "";
-    window.location.href = id ? `base?atleta={encodeURIComponent(id)}` : base;
+    window.location.href = id ? `${base}?atleta=${encodeURIComponent(id)}` : base;
   }
 </script>
 </body>
 </html>
-
