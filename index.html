@@ -393,7 +393,7 @@
     document.getElementById("step-loading").classList.add("hidden");
     document.getElementById("step-auth").classList.add("hidden");
     document.getElementById("eval-form").classList.remove("hidden");
-    document.getElementById("athlete-info").innerText = `Atleta: ${currentAthlete.nombre} | Equipo: ${currentAthlete.equipo} (${tipoEvaluacionGlobal})`;
+    document.getElementById("athlete-info").innerText = `Atleta: ${currentAthlete.nombre} | Equipo: currentAthlete.equipo({tipoEvaluacionGlobal})`;
     pasoActual = 0;
     renderTarjeta();
   }
@@ -423,7 +423,7 @@
     }
 
     try {
-      const response = await fetch(`${WEB_APP_URL}?action=check_athlete&id=${encodeURIComponent(id)}`);
+      const response = await fetch(`WEBAPPURL?action=checkathlete&id={encodeURIComponent(id)}`);
       const data = await response.json();
       if (data && data.exists) {
         entrarDirectoATarjetas(data, id);
@@ -464,7 +464,7 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "opt-btn" + (respuestas[item.id] === mapped10 ? " selected" : "");
-        btn.innerHTML = `<span>${label}</span><span class="opt-num">${v}/5</span>`;
+        btn.innerHTML = `<span>label</span><spanclass="opt-num">{v}/5</span>`;
         btn.onclick = () => { respuestas[item.id] = mapped10; avanzarTarjeta(); };
         options.appendChild(btn);
       });
@@ -560,7 +560,7 @@
     if (!id) { msgDiv.innerHTML = `<div class="alert alert-error">Por favor ingresa un correo electrónico válido.</div>`; return; }
     msgDiv.innerHTML = "Verificando acceso...";
     try {
-      let response = await fetch(`${WEB_APP_URL}?action=check_athlete&id=${encodeURIComponent(id)}`);
+      let response = await fetch(`WEBAPPURL?action=checkathlete&id={encodeURIComponent(id)}`);
       let data = await response.json();
       if (data.exists) entrarDirectoATarjetas(data, id);
       else msgDiv.innerHTML = `<div class="alert alert-error">Correo no encontrado o inactivo en la base de datos.</div>`;
@@ -620,14 +620,14 @@
         let tablaMentalHtml = `<tr><th>Pilar / Puntuación</th><th style="width: 15%; text-align:center;">Pts (0-10)</th></tr>`;
         preguntasMentales.forEach((p, idx) => {
           let val = valoresMentalArr[idx];
-          tablaMentalHtml += `<tr><td>${p.titulo}</td><td style="text-align:center;font-weight:bold;" class="${obtenerClaseSemaforo(val)}">${val}</td></tr>`;
+          tablaMentalHtml += `<tr><td>p.titulo</td><tdstyle="text-align:center;font-weight:bold;"class="{obtenerClaseSemaforo(val)}">${val}</td></tr>`;
         });
         document.getElementById("tabla-rep-mental").innerHTML = tablaMentalHtml;
 
         let tablaEstrucHtml = `<tr><th>Factor Estructural / Puntuación</th><th style="width: 15%; text-align:center;">Pts (0-10)</th></tr>`;
         factoresEstructurales.forEach((nombre, idx) => {
           let val = valoresEstrucArr[idx];
-          tablaEstrucHtml += `<tr><td>${nombre}</td><td style="text-align:center;font-weight:bold;" class="${obtenerClaseSemaforo(val)}">${val}</td></tr>`;
+          tablaEstrucHtml += `<tr><td>nombre</td><tdstyle="text-align:center;font-weight:bold;"class="{obtenerClaseSemaforo(val)}">${val}</td></tr>`;
         });
         document.getElementById("tabla-rep-estruc").innerHTML = tablaEstrucHtml;
 
@@ -637,8 +637,8 @@
         let estrucPorc = ((estrucSum / 140) * 100).toFixed(1);
         let ifmi = ((parseFloat(mentalPorc) + parseFloat(estrucPorc)) / 2).toFixed(1);
 
-        document.getElementById("rep-mental-val").innerText = `${mentalPorc}% (${mentalSum}/50)`;
-        document.getElementById("rep-estruc-val").innerText = `${estrucPorc}% (${estrucSum}/140)`;
+        document.getElementById("rep-mental-val").innerText = `mentalPorc%({mentalSum}/50)`;
+        document.getElementById("rep-estruc-val").innerText = `estrucPorc%({estrucSum}/140)`;
         document.getElementById("rep-ifmi").innerText = `${ifmi}%`;
 
         let zonaTitulo = "", zonaDesc = "", zonaEstrategia = "";
@@ -724,37 +724,12 @@
               pagebreak: { mode: ["css", "legacy"] }
             };
 
-            const worker = html2pdf().set(opt).from(reporteEl);
-            const pdfBlob = await worker.outputPdf("blob");
-
-            // Descarga local (si ya lo tenías antes, deja solo este bloque)
-            const blobUrl = URL.createObjectURL(pdfBlob);
-            const link = document.createElement("a");
-            link.href = blobUrl;
-            link.download = opt.filename;
-            document.body.appendChild(link);
-            link.click();
-            link.remove();
-            setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
-
-            // Convertir el MISMO blob a base64 para mandarlo a Drive
-            const pdfBase64 = await new Promise((resolve, reject) => {
-              const reader = new FileReader();
-              reader.onloadend = () => {
-                const res = String(reader.result || "");
-                resolve(res.includes(",") ? res.split(",")[1] : "");
-              };
-              reader.onerror = reject;
-              reader.readAsDataURL(pdfBlob);
-            });
-
-            if (!pdfBase64 || pdfBase64.length < 1000) {
-              throw new Error("PDF base64 incompleto o vacío");
-            }
+            const pdfDataUri = await html2pdf().set(opt).from(reporteEl).outputPdf("datauristring");
+            const pdfBase64 = pdfDataUri && pdfDataUri.includes(",") ? pdfDataUri.split(",")[1] : "";
+            if (!pdfBase64) return;
 
             await fetch(WEB_APP_URL, {
               method: "POST",
-              headers: { "Content-Type": "text/plain;charset=utf-8" },
               body: JSON.stringify({
                 accion: "guardar_pdf",
                 id_atleta: currentAthlete.id,
@@ -773,11 +748,19 @@
             reporteEl.style.background = prevBg;
             if (accionesEl) accionesEl.classList.remove("hidden");
             window.scrollTo(0, prevScrollY);
-            if (typeof btn !== "undefined" && btn) {
-              btn.innerText = "Generar Ficha Oficial";
-              btn.disabled = false;
-            }
           }
+        }, 1200);
+      } else {
+        alert("Error al guardar: " + result.message);
+        btn.innerText = "Generar Ficha Oficial";
+        btn.disabled = false;
+      }
+    } catch (err) {
+      alert("Error de red al procesar el reporte.");
+      btn.innerText = "Generar Ficha Oficial";
+      btn.disabled = false;
+    }
+  }
 
   function renderRealCronologyChart(historyArray) {
     const mesesNombres = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
@@ -806,8 +789,9 @@
   function volverAlEspacio() {
     const base = "https://entulimite.github.io/espacioatleta/espacioatleta.html";
     const id = (currentAthlete && currentAthlete.id) ? currentAthlete.id : "";
-    window.location.href = id ? `${base}?atleta=${encodeURIComponent(id)}` : base;
+    window.location.href = id ? `base?atleta={encodeURIComponent(id)}` : base;
   }
 </script>
 </body>
 </html>
+
